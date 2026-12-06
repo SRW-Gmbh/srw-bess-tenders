@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRW BESS Tender Dashboard</title>
+<style>
+:root{
+  --ink:#1b2333;--muted:#5d6678;--faint:#8a93a5;--bg:#f3f5f8;--card:#fff;--line:#e2e6ed;--line2:#eef1f5;
+  --brand:#0e3f6e;--brand2:#155a9c;--sun:#f0a500;
+  --met:#1e9a56;--partner:#d17a00;--unknown:#8a93a5;--notmet:#d33f3f;
+  --r:10px;--shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--brand2)}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+/* header */
+header.top{background:linear-gradient(100deg,#0b2f52,#0e3f6e 60%,#14588f);color:#fff}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .sunmark{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#ffd04d 0 38%,transparent 39%),conic-gradient(from 0deg,#f0a500 0 8%,transparent 8% 12.5%,#f0a500 12.5% 20.5%,transparent 20.5% 25%,#f0a500 25% 33%,transparent 33% 37.5%,#f0a500 37.5% 45.5%,transparent 45.5% 50%,#f0a500 50% 58%,transparent 58% 62.5%,#f0a500 62.5% 70.5%,transparent 70.5% 75%,#f0a500 75% 83%,transparent 83% 87.5%,#f0a500 87.5% 95.5%,transparent 95.5%)}
+.logo h1{font-size:18px;font-weight:650;letter-spacing:.2px}
+.logo small{display:block;font-size:11.5px;opacity:.75;font-weight:400}
+.spacer{flex:1}
+.search{position:relative}
+.search input{width:240px;max-width:60vw;padding:8px 12px 8px 32px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font:inherit;outline:none}
+.search input::placeholder{color:rgba(255,255,255,.7)}
+.search input:focus{background:#fff;color:var(--ink)}
+.search svg{position:absolute;left:10px;top:9px;opacity:.75}
+.modesw{display:flex;background:rgba(255,255,255,.12);border-radius:8px;padding:3px}
+.modesw button{border:0;background:transparent;color:#fff;padding:5px 10px;border-radius:6px;font:inherit;font-size:12.5px;cursor:pointer;opacity:.8}
+.modesw button.on{background:#fff;color:var(--brand);opacity:1;font-weight:600}
+.hbtn{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;padding:6px 10px;border-radius:8px;font:inherit;font-size:12.5px;cursor:pointer}
+.hbtn:hover{background:rgba(255,255,255,.12)}
+/* banner */
+.banner{background:#fff8e6;border-bottom:1px solid #f3dfa8;color:#6b4a00;font-size:12.5px}
+.banner .wrap{padding-top:7px;padding-bottom:7px;display:flex;gap:18px;flex-wrap:wrap}
+.banner b{color:#5a3d00}
+.banner.partner{background:#e9f4ee;border-color:#bfe0cc;color:#1b5a37}
+/* main tabs */
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:12px 14px 10px;font:inherit;font-weight:550;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button.on{color:var(--brand);border-bottom-color:var(--sun)}
+nav.tabs button.pend{color:var(--faint);font-weight:450}
+nav.tabs .cd{font-size:11px;font-weight:600;margin-left:6px;padding:1px 6px;border-radius:9px;background:var(--line2);color:var(--muted)}
+main{padding:20px 0 60px}
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:16px}
+.card h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3 .sub{font-weight:400;color:var(--faint);font-size:12px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.kpi{padding:14px 16px}
+.kpi .lab{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--faint);font-weight:600}
+.kpi .val{font-size:22px;font-weight:650;margin-top:4px}
+.kpi .det{font-size:12.5px;color:var(--muted)}
+/* tables */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line2)}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--faint);font-weight:650;background:#fafbfc}
+tr:last-child td{border-bottom:0}
+td.k{width:200px;font-weight:600;color:#2b3446}
+table.ov td{font-size:13px}
+table.ov tr.click{cursor:pointer}
+table.ov tr.click:hover td{background:#f7f9fc}
+/* badges and chips */
+.b{display:inline-block;font-size:10.5px;font-weight:650;letter-spacing:.3px;padding:1px 7px;border-radius:9px;vertical-align:1px;white-space:nowrap}
+.t-buyer{background:#e7eef8;color:#1c4c8c}.t-calc{background:#efe8fb;color:#5a3cb0}.t-assess{background:#fff1d6;color:#8f5a00}.t-third{background:#eceef1;color:#555}.t-gap{background:#f1f2f4;color:#6a7080}
+.src{display:inline-flex;gap:4px;flex-wrap:wrap;margin-left:4px}
+.chip{font-size:11px;padding:0 6px;border-radius:5px;background:#f2f4f7;border:1px solid #e4e7ec;color:#4a5466;text-decoration:none;white-space:nowrap}
+a.chip:hover{border-color:var(--brand2);color:var(--brand2)}
+.chip.miss{background:#fff4f0;border-color:#f4d2c6;color:#a24a2a}
+.light{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.light i{width:11px;height:11px;border-radius:50%;display:inline-block;box-shadow:0 0 0 3px rgba(0,0,0,.04)}
+.l-met i{background:var(--met)}.l-met{color:var(--met)}
+.l-partner i{background:var(--partner)}.l-partner{color:var(--partner)}
+.l-unknown i{background:var(--unknown)}.l-unknown{color:#6a7385}
+.l-notmet i{background:var(--notmet)}.l-notmet{color:var(--notmet)}
+.st{font-size:11px;font-weight:650;padding:2px 7px;border-radius:9px}
+.st-open{background:#fde8e8;color:#a42b2b}.st-resolved{background:#e3f4ea;color:#1b6e3f}.st-minor{background:#eef0f3;color:#5b6475}
+/* tender header */
+.thead{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start}
+.thead h2{font-size:21px;font-weight:680}
+.thead .nm{color:var(--muted);font-size:13px;margin-top:3px}
+.thead .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.thead .meta b{color:var(--ink);font-weight:600}
+.dl{min-width:250px;text-align:right}
+.dl .cdbig{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+.dl .when{font-size:12.5px;color:var(--muted)}
+.urg-red{color:var(--notmet)}.urg-amber{color:var(--partner)}.urg-ok{color:var(--met)}.urg-past{color:var(--faint)}
+.checked{margin-top:10px;font-size:12px;color:var(--muted);background:#f7f8fa;border:1px dashed var(--line);border-radius:8px;padding:6px 10px}
+/* subtabs */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
+.subtabs button{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:20px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.subtabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.subtabs button.full{margin-left:auto;border-style:dashed}
+/* lists */
+ul.facts{list-style:none;margin:0;padding:0}
+ul.facts li{padding:7px 0;border-bottom:1px solid var(--line2)}
+ul.facts li:last-child{border-bottom:0}
+.note{font-size:12.5px;color:var(--muted);margin-top:4px}
+.clar{font-size:12.5px;margin-top:5px;padding:6px 9px;border-left:3px solid #9cc0e6;background:#f4f8fc;border-radius:0 6px 6px 0}
+.assess-box{border:1px solid #f1d9a6;background:#fffaf0}
+.assess-box h3{color:#8f5a00}
+.verdict{font-size:15px;font-weight:550;line-height:1.5}
+/* illustrations */
+.illu{position:relative}
+.illu .tag{position:absolute;top:10px;right:12px;font-size:10.5px;font-weight:650;color:#7a5a00;background:#fff3cf;border:1px solid #f1dc9c;padding:1px 7px;border-radius:9px}
+.flow{display:flex;flex-wrap:wrap;gap:0;align-items:stretch;margin-top:6px}
+.flow .st2{position:relative;flex:1 1 150px;min-width:140px;background:#eef4fb;border:1px solid #cfe0f2;padding:10px 12px 10px 18px;margin:4px 14px 4px 0;border-radius:8px}
+.flow .st2:after{content:"";position:absolute;right:-12px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:9px solid #8db4dd}
+.flow .st2:last-child:after{display:none}
+.flow .st2 .n{font-size:11px;color:var(--brand2);font-weight:700}
+.flow .st2 .l{font-weight:600;font-size:13px}
+.flow .st2 .d{font-size:12px;color:var(--muted)}
+.flow .st2.gapd{background:#f5f6f8;border-color:#e1e4ea}
+.bars .row{display:grid;grid-template-columns:220px 1fr 50px;align-items:center;gap:10px;margin:8px 0}
+.bars .bar{height:22px;border-radius:5px;background:linear-gradient(90deg,var(--brand2),#3d86cc)}
+.bars .bar.q{background:linear-gradient(90deg,#1e9a56,#4cc083)}
+.bars .track{background:#eef1f5;border-radius:5px}
+.bars .pct{font-weight:700;text-align:right}
+.pay{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:8px 0 6px}
+.pay div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;border-right:2px solid #fff}
+.paylab{display:flex}
+.paylab div{font-size:12px;color:var(--muted);padding-right:8px}
+.guar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.guar div{border:1px solid #cfe0f2;background:#f4f8fc;border-radius:8px;padding:8px 10px;font-size:12.5px}
+.guar b{display:block;font-size:13px}
+.tl{position:relative;margin-left:8px;padding-left:22px;border-left:2px solid #d5dce6}
+.tl .it{position:relative;padding:4px 0 12px}
+.tl .it:before{content:"";position:absolute;left:-29px;top:8px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #8db4dd}
+.tl .it.deadline:before{border-color:var(--notmet)}
+.tl .it.milestone:before{border-color:var(--brand2);background:#dbe8f6}
+.tl .it.open:before{border-color:#c4cad4;border-style:dashed}
+.tl .it.past{opacity:.6}
+.tl .it .dt{font-weight:650;font-size:13px}
+.tl .it.today{color:var(--sun);font-weight:700;font-size:12px;padding:0 0 12px}
+.tl .it.today:before{background:var(--sun);border-color:var(--sun)}
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.org .nd{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff;text-align:center;font-size:12.5px;box-shadow:var(--shadow);max-width:240px}
+.org .nd b{display:block;font-size:13px}
+.org .buyer{background:#0e3f6e;color:#fff;border-color:#0e3f6e}
+.org .lead{background:#fff7e0;border-color:#f0d58a}
+.org .vl{width:2px;height:18px;background:#b9c6d6}
+.org .roles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;border-top:2px solid #b9c6d6;padding-top:16px;position:relative}
+.org .roles .nd{border-top:3px solid var(--partner);width:190px}
+figure{margin:0}
+figure img{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;background:#fff}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+.lb{position:fixed;inset:0;background:rgba(10,20,35,.85);display:none;align-items:center;justify-content:center;z-index:99;cursor:zoom-out;padding:20px}
+.lb img{max-width:100%;max-height:100%;background:#fff;border-radius:6px}
+/* overview timeline */
+svg text{font-family:inherit}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.pendrow td{color:var(--faint)}
+.pendrow .b{opacity:.85}
+/* search */
+#results{display:none}
+#results .hit{padding:9px 0;border-bottom:1px solid var(--line2);cursor:pointer}
+#results .hit:hover{background:#f7f9fc}
+#results .hit .where{font-size:11.5px;color:var(--brand2);font-weight:650}
+mark{background:#ffe58a;padding:0 1px;border-radius:2px}
+.flash{animation:fl 2s ease}
+@keyframes fl{0%,40%{background:#fff3c2}100%{background:transparent}}
+.muted{color:var(--muted)}.small{font-size:12px}
+.hint{font-size:12px;color:var(--faint)}
+.sechead{font-size:17px;font-weight:680;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+/* partner mode */
+body.partner .internal{display:none!important}
+/* print */
+@media print{
+  header.top .search,header.top .modesw,header.top .hbtn,nav.tabs,.subtabs,#results{display:none!important}
+  body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+  .sechead{break-after:avoid}
+  header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .b,.light i,.pay div,.bars .bar,.st{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo"><div class="sunmark"></div><div><h1>BESS Tender Dashboard</h1><small id="subtitle"></small></div></div>
+  <div class="spacer"></div>
+  <div class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search all tenders, clauses, documents…"></div>
+  <div class="modesw" id="modesw"><button data-m="internal" class="on">Internal</button><button data-m="partner">Partner preview</button></div>
+  <button class="hbtn" id="loadbtn" title="Load an updated tenders.json without rebuilding">Load JSON</button>
+  <input type="file" id="file" accept=".json,application/json" style="display:none">
+  <button class="hbtn" onclick="window.print()">Print</button>
+</div></header>
+<div class="banner" id="banner"><div class="wrap" id="bannerin"></div></div>
+<nav class="tabs"><div class="wrap" id="tabs"></div></nav>
+<main><div class="wrap">
+  <div id="results" class="card"></div>
+  <div id="view"></div>
+</div></main>
+<div class="lb" id="lb" onclick="this.style.display='none'"><img id="lbimg" alt=""></div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script id="images" type="application/json">__IMAGES__</script>
+<script>
+"use strict";
+let DATA = JSON.parse(document.getElementById('data').textContent);
+const IMAGES = JSON.parse(document.getElementById('images').textContent);
+const BUILD_MODE = "__MODE__";           // "internal" or "partner"
+let MODE = BUILD_MODE;
+let STATE = {tab:'overview', sub:'summary'};
+const SUBS = [['summary','Summary'],['scope','Scope & technical'],['qual','Qualification'],['eval','Evaluation'],['contract','Contract & guarantees'],['timeline','Timeline'],['partners','Partners'],['risks','Risks & questions'],['docs','Documents']];
+const TYPE_LAB = {buyer:'Buyer fact',calc:'Our calculation',assess:'Our assessment',third:'Unverified / third party',gap:'Not stated'};
+const LIGHT_LAB = {met:'Met',partner:'Needs partner',unknown:'Unknown',notmet:'Not met'};
+
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = s => document.querySelector(s);
+const isInt = () => MODE==='internal';
+
+/* ---------- helpers ---------- */
+function docOf(t,id){ return (t && t.docs && t.docs[id]) || DATA.meta.docs[id] || null; }
+function srcChips(t,arr){
+  if(!arr||!arr.length) return '';
+  return '<span class="src">'+arr.map(s=>{
+    const [id,cl] = String(s).split('|');
+    const d = docOf(t,id);
+    if(!d) return `<span class="chip">${esc(s)}</span>`;
+    const internalDoc = d.status==='internal';
+    if(!isInt() && internalDoc) return `<span class="chip" title="SRW working note">SRW note</span>`;
+    const lab = esc(d.label||id)+(cl?' · '+esc(cl):'');
+    const miss = d.status==='missing';
+    if(isInt() && d.path) return `<a class="chip" href="${encodeURI(d.path)}" target="_blank" title="${esc(d.name)}">${lab}</a>`;
+    return `<span class="chip${miss?' miss':''}" title="${esc(d.name)}${miss?' (not in folder)':''}">${lab}${miss?' *':''}</span>`;
+  }).join('')+'</span>';
+}
+function tb(type){ return type?`<span class="b t-${type}">${TYPE_LAB[type]||type}</span>`:''; }
+function light(s){ return `<span class="light l-${s}"><i></i>${LIGHT_LAB[s]||s}</span>`; }
+function hide(item){ // partner filter
+  if(isInt()) return false;
+  if(item && item.internal) return true;
+  if(item && item.type==='assess') return true;
+  return false;
+}
+function fmtDT(iso){
+  const d=new Date(iso);
+  return d.toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'});
+}
+function countdown(iso){
+  if(!iso) return {txt:'—',cls:'urg-past'};
+  const ms = new Date(iso)-Date.now();
+  if(ms<=0) return {txt:'passed',cls:'urg-past'};
+  const d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4), s=Math.floor(ms%6e4/1e3);
+  const txt = d>0 ? `${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m` : `${h}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+  return {txt, cls: d<3?'urg-red':d<7?'urg-amber':'urg-ok'};
+}
+function cdSpan(iso,big){ const c=countdown(iso); return `<span class="cd-live ${big?'cdbig ':''}${c.cls}" data-dl="${iso||''}">${c.txt}</span>`; }
+function tickCountdowns(){
+  document.querySelectorAll('[data-dl]').forEach(el=>{ if(!el.dataset.dl) return; const c=countdown(el.dataset.dl); el.textContent=c.txt; el.className=el.className.replace(/urg-\w+/,'')+' '+c.cls; });
+}
+
+/* ---------- header / tabs ---------- */
+function renderChrome(){
+  $('#subtitle').textContent = `${DATA.meta.owner} · ${DATA.meta.data_short||DATA.meta.data_version}`;
+  document.body.classList.toggle('partner', !isInt());
+  const b=$('#banner'); b.classList.toggle('partner',!isInt());
+  $('#bannerin').innerHTML = isInt()
+    ? `<span><b>Internal and confidential.</b> Contains SRW assessment, partner notes and local file links.</span><span><b>Deadlines:</b> ${esc(DATA.meta.deadline_warning)}</span><span>${esc(DATA.meta.time_note)}</span>`
+    : `<span><b>Partner view:</b> tender facts and the roles SRW wants filled. SRW assessments, partner-specific notes and file links are hidden.</span><span><b>Before sharing:</b> check each platform's terms of use and any NDA for redistribution of tender documents.</span>`;
+  document.querySelectorAll('#modesw button').forEach(x=>x.classList.toggle('on',x.dataset.m===MODE));
+  $('#modesw').style.display = BUILD_MODE==='partner'?'none':'';
+  $('#loadbtn').style.display = BUILD_MODE==='partner'?'none':'';
+  let h = `<button data-t="overview" class="${STATE.tab==='overview'?'on':''}">Overview</button>`;
+  DATA.tenders.slice().sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).forEach(t=>{
+    h+=`<button data-t="${t.id}" class="${STATE.tab===t.id?'on':''}">${esc(t.short)} ${cdSpan(t.deadline).replace('cd-live','cd cd-live')}</button>`;
+  });
+  DATA.pending.forEach(p=>{ h+=`<button class="pend" data-t="pending:${p.id}" title="Planned for build step ${p.step}">${esc(p.short)} · step ${p.step}</button>`; });
+  $('#tabs').innerHTML=h;
+  $('#tabs').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{ if(btn.dataset.t.startsWith('pending:')) { STATE.tab='overview'; render(); setTimeout(()=>{const r=document.getElementById('row-'+btn.dataset.t.slice(8)); if(r){r.scrollIntoView({block:'center'}); r.classList.add('flash');}},50); return;} STATE.tab=btn.dataset.t; STATE.sub='summary'; render(); window.scrollTo(0,0); });
+}
+
+/* ---------- overview ---------- */
+function renderOverview(){
+  const rows = [];
+  DATA.tenders.forEach(t=>rows.push({live:true,t}));
+  DATA.pending.forEach(p=>rows.push({live:false,t:p}));
+  rows.sort((a,b)=>{ const da=a.t.deadline?new Date(a.t.deadline):Infinity, db=b.t.deadline?new Date(b.t.deadline):Infinity; return da-db; });
+  const next = rows.filter(r=>r.t.deadline && new Date(r.t.deadline)>Date.now())[0];
+  const in14 = rows.filter(r=>r.t.deadline && new Date(r.t.deadline)-Date.now()<14*864e5 && new Date(r.t.deadline)>Date.now()).length;
+  const qd = [];
+  DATA.tenders.forEach(t=>t.timeline.forEach(e=>{ if(e.kind==='deadline' && e.date && new Date(e.date)>Date.now()) qd.push({t,e}); }));
+  qd.sort((a,b)=>new Date(a.e.date)-new Date(b.e.date));
+  let h = `<div class="grid g4">
+    <div class="card kpi"><div class="lab">Tenders tracked</div><div class="val">${rows.length}</div><div class="det">${DATA.tenders.length} built in full · ${DATA.pending.length} to follow</div></div>
+    <div class="card kpi"><div class="lab">Next deadline of any kind</div><div class="val">${qd[0]?cdSpan(qd[0].e.date):'—'}</div><div class="det">${qd[0]?esc(qd[0].t.short)+': '+esc(qd[0].e.event):''}</div></div>
+    <div class="card kpi"><div class="lab">Next submission</div><div class="val">${next?cdSpan(next.t.deadline):'—'}</div><div class="det">${next?esc(next.t.short):''}</div></div>
+    <div class="card kpi"><div class="lab">Submissions within 14 days</div><div class="val">${in14}</div><div class="det">as of ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</div></div>
+  </div>`;
+  h += `<div class="card"><h3>All tenders <span class="sub">sorted by submission deadline · click a row to open</span></h3><div style="overflow-x:auto"><table class="ov"><thead><tr><th>Tender</th><th>Buyer</th><th>Size</th><th>Procedure</th><th>Deadline</th><th>Countdown</th><th class="internal">Status</th><th class="internal">Main blocker</th></tr></thead><tbody>`;
+  rows.forEach(r=>{
+    const t=r.t;
+    if(r.live){
+      h+=`<tr class="click" data-open="${t.id}"><td><b>${esc(t.short)}</b><div class="hint">checked ${esc(t.last_checked)}</div></td><td>${esc(t.buyer)}</td><td>${esc(t.size)}</td><td>${esc(t.procedure)}</td><td>${esc(t.deadline_label)} ${srcChips(t,t.deadline_src)}</td><td>${cdSpan(t.deadline)}</td><td class="internal">${esc(t.status)}</td><td class="internal">${esc(t.blocker)}</td></tr>`;
+    } else {
+      h+=`<tr class="pendrow" id="row-${t.id}"><td><b>${esc(t.short)}</b><div class="hint">build step ${t.step} · not yet checked against source documents</div></td><td>${esc(t.buyer)}</td><td>${esc(t.size)}</td><td>${esc(t.procedure)}</td><td>${esc(t.deadline_label)} ${srcChips(null,t.src)}</td><td>${t.deadline?cdSpan(t.deadline):'—'}</td><td class="internal"><span class="b t-third">To be built</span></td><td class="internal">—</td></tr>`;
+    }
+  });
+  h+=`</tbody></table></div><p class="hint" style="margin:8px 2px 0">Countdowns use the earliest time shown for each deadline (DTVP time where it is earlier). Grey rows come from the DTVP scan of 3 Dec 2026 and are not yet verified.</p></div>`;
+  h += `<div class="card illu"><span class="tag">SRW illustration</span><h3>Deadline timeline <span class="sub">all tenders, submission and question deadlines</span></h3>${overviewTimeline()}</div>`;
+  h += `<div class="grid g2"><div class="card"><h3>How to read this dashboard</h3><div class="legend" style="margin-bottom:10px">${Object.keys(TYPE_LAB).map(k=>tb(k)).join(' ')}</div>
+     <div class="legend internal">${['met','partner','unknown','notmet'].map(light).join(' ')}</div>
+     <p class="small muted">Every fact carries a source chip (document · clause or page). ${isInt()?'Chips open the source file when this page is opened from the Dashboard folder. A red chip marked * names a source that is not in the folder.':''} "Not stated" means the documents we hold do not say.</p></div>
+     <div class="card internal"><h3>Not verified against an original document</h3><ul class="facts">${DATA.tenders.map(t=>t.unverified.map(u=>`<li><b>${esc(t.short)}:</b> ${esc(u)}</li>`).join('')).join('')}</ul></div></div>`;
+  return h;
+}
+function overviewTimeline(){
+  const ev=[];
+  DATA.tenders.forEach(t=>t.timeline.forEach(e=>{ if(e.kind==='deadline' && e.date) ev.push({d:new Date(e.date),lab:t.short,ev:e.event,cls:'dl'}); }));
+  DATA.pending.forEach(p=>{ if(p.deadline) ev.push({d:new Date(p.deadline),lab:p.short,ev:'Submission (unverified)',cls:'pend'}); });
+  const start=new Date('2026-11-30T00:00:00+01:00'), end=new Date('2027-01-04T00:00:00+01:00');
+  const W=1240,H=270,L=20,R=250,top=40, base=top+150;
+  const x=d=>L+(d-start)/(end-start)*(W-L-R);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Deadline timeline">`;
+  s+=`<line x1="${L}" y1="${base}" x2="${W-R+10}" y2="${base}" stroke="#c8d1dd" stroke-width="2"/>`;
+  for(let d=new Date(start); d<end; d.setDate(d.getDate()+1)){ const xx=x(d), mon=d.getDay()===1; s+=`<line x1="${xx}" y1="${base-(mon?6:3)}" x2="${xx}" y2="${base+(mon?6:3)}" stroke="${mon?'#9aa7b8':'#d3dae3'}"/>`; if(mon && xx>40) s+=`<text x="${xx}" y="${base+20}" font-size="11.5" text-anchor="middle" fill="#5d6678">Mon ${d.getDate()} ${d.toLocaleDateString('en-GB',{month:'short'})}</text>`; }
+  const now=new Date(); if(now>start&&now<end){ const xx=x(now); s+=`<line x1="${xx}" y1="${top-10}" x2="${xx}" y2="${base+8}" stroke="#f0a500" stroke-width="2" stroke-dasharray="4 3"/><text x="${xx-4}" y="${top-14}" font-size="11.5" font-weight="700" fill="#b37a00" text-anchor="end">Today</text>`; }
+  ev.sort((a,b)=>a.d-b.d);
+  const lanes=[]; const later=[];
+  ev.forEach(e=>{
+    if(e.d>=end){ later.push(e); return; }
+    const xx=x(e.d); let lane=0; while(lanes[lane]!==undefined && xx-lanes[lane]<215) lane++; lanes[lane]=xx;
+    const y=base-28-lane*36; const col=e.cls==='pend'?'#9aa7b8':'#d33f3f';
+    s+=`<line x1="${xx}" y1="${y+16}" x2="${xx}" y2="${base}" stroke="${col}" stroke-opacity=".55"/><circle cx="${xx}" cy="${base}" r="5.5" fill="${col}"/>`;
+    s+=`<text x="${xx+5}" y="${y}" font-size="12" font-weight="650" fill="${e.cls==='pend'?'#7a8496':'#1b2333'}">${esc(e.lab)}</text><text x="${xx+5}" y="${y+13}" font-size="10.5" fill="#5d6678">${e.d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}, ${e.d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})} · ${esc(e.ev.length>30?e.ev.slice(0,29)+'…':e.ev)}</text>`;
+  });
+  const lx=W-R+30;
+  s+=`<text x="${lx}" y="${top}" font-size="11.5" font-weight="700" fill="#5d6678">LATER (off scale) →</text>`;
+  later.forEach((e,i)=>{ const col=e.cls==='pend'?'#9aa7b8':'#d33f3f'; const y=top+22+i*34; s+=`<circle cx="${lx+5}" cy="${y-4}" r="5" fill="${col}"/><text x="${lx+16}" y="${y}" font-size="12" font-weight="650" fill="#1b2333">${esc(e.lab)}</text><text x="${lx+16}" y="${y+13}" font-size="10.5" fill="#5d6678">${e.d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · ${esc(e.ev.length>26?e.ev.slice(0,25)+'…':e.ev)}</text>`; });
+  s+=`<text x="${L}" y="${H-6}" font-size="10.5" fill="#8a93a5">Red: verified tender deadlines · grey: from DTVP scan, unverified</text>`;
+  return s+'</svg>';
+}
+
+/* ---------- tender ---------- */
+function tenderHeader(t){
+  return `<div class="card"><div class="thead"><div>
+    <h2>${esc(t.short)}</h2><div class="nm">${esc(t.name)}</div>
+    <div class="meta"><span><b>Buyer</b> ${esc(t.buyer)}</span><span><b>Size</b> ${esc(t.size)}</span><span><b>Procedure</b> ${esc(t.procedure)}</span></div>
+    <div class="meta"><span>${esc(t.ids)}</span><span>${esc(t.buyer_contact)}</span></div>
+    <div class="meta internal"><span><b>Status</b> ${esc(t.status)}</span></div>
+  </div><div class="dl"><div class="hint">Time to submission</div>${cdSpan(t.deadline,true)}<div class="when">${esc(t.deadline_label)}</div><div>${srcChips(t,t.deadline_src)}</div></div></div>
+  <div class="checked"><b>Last checked ${esc(t.last_checked)}.</b> ${esc(t.checked_note)} Deadlines can change with addenda.</div></div>`;
+}
+function factList(t,items,keyField){
+  return '<ul class="facts">'+items.filter(i=>!hide(i)).map(i=>`<li>${i.k?`<b>${esc(i.k)}:</b> `:''}${esc(i.t||i.v)} ${tb(i.type)} ${srcChips(t,i.src)}</li>`).join('')+'</ul>';
+}
+function kvTable(t,items,extra){
+  return '<table><tbody>'+items.filter(i=>!hide(i)).map(i=>`<tr><td class="k">${esc(i.k)}</td><td>${esc(i.v)} ${tb(i.type)} ${srcChips(t,i.src)}${i.note?`<div class="note">${esc(i.note)}</div>`:''}</td></tr>`).join('')+'</tbody></table>';
+}
+function processFlow(t){
+  if(!t.process) return '';
+  return `<div class="card illu"><span class="tag">SRW illustration</span><h3>${esc(t.process.title)}</h3><div class="flow">${t.process.steps.map((s,i)=>`<div class="st2 ${/not stated/.test(s.date)?'gapd':''}"><div class="n">STEP ${i+1}</div><div class="l">${esc(s.label)}</div><div class="d">${esc(s.date)}</div></div>`).join('')}</div><p class="hint" style="margin:6px 0 0">Drawn by SRW from ${esc((t.process.steps.map(s=>s.src).filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).map(id=>(docOf(t,id)||{}).label||id)).join(', '))}.</p></div>`;
+}
+function timelineBlock(t,compact){
+  const items=t.timeline.slice();
+  const now=Date.now();
+  let h='<div class="tl">', todayDone=false;
+  const dated=items.filter(e=>e.date).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  dated.forEach(e=>{
+    if(!todayDone && new Date(e.date)>now){ h+=`<div class="it today">Today, ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</div>`; todayDone=true; }
+    if(hide(e)) return;
+    const past=new Date(e.date)<now;
+    h+=`<div class="it ${e.kind} ${past?'past':''}"><div class="dt">${esc(e.label)} ${e.kind==='deadline'&&!past?cdSpan(e.date):''}</div><div>${esc(e.event)} ${tb(e.type)} ${srcChips(t,e.src)}</div></div>`;
+  });
+  if(!todayDone) h+=`<div class="it today">Today</div>`;
+  items.filter(e=>!e.date).forEach(e=>{ h+=`<div class="it open"><div class="dt">${esc(e.label)}</div><div>${esc(e.event)} ${tb(e.type)} ${srcChips(t,e.src)}</div></div>`; });
+  return h+'</div>';
+}
+function figures(t){
+  return (t.scope.figures||[]).map(f=>`<div class="card"><figure><img src="${IMAGES[f.img]||''}" alt="${esc(f.caption)}" onclick="lb(this.src)"><figcaption><span class="b t-buyer">From tender documents</span> ${esc(f.caption)} ${srcChips(t,f.src)}</figcaption></figure></div>`).join('');
+}
+function sub_summary(t){
+  const s=t.summary;
+  const dls=t.timeline.filter(e=>e.kind==='deadline'||e.kind==='milestone');
+  return `<div class="grid g2">
+   <div>
+    ${s.verdict && isInt()?`<div class="card assess-box internal"><h3>Verdict ${tb('assess')}</h3><div class="verdict">${esc(s.verdict.t)}</div><div style="margin-top:6px">${srcChips(t,s.verdict.src)}</div></div>`:''}
+    <div class="card"><h3>What is tendered</h3><p style="margin:0 0 8px">${esc(s.scope.t)} ${tb(s.scope.type)} ${srcChips(t,s.scope.src)}</p><p class="muted" style="margin:0">${esc(s.stage_note.t)} ${srcChips(t,s.stage_note.src)}</p></div>
+    <div class="card"><h3>Main blockers and decisive requirements</h3>${factList(t,s.blockers)}</div>
+   </div>
+   <div>
+    <div class="card"><h3>Key dates</h3><table><tbody>${dls.filter(e=>!hide(e)).map(e=>`<tr><td class="k" style="width:190px">${esc(e.label)}</td><td>${esc(e.event)} ${e.date&&new Date(e.date)>Date.now()&&e.kind==='deadline'?cdSpan(e.date):''} ${tb(e.type)} ${srcChips(t,e.src)}</td></tr>`).join('')}</tbody></table></div>
+    ${t.evaluation.criteria.length?`<div class="card illu"><span class="tag">SRW illustration</span><h3>${esc(t.evaluation.title||'Award criteria')}</h3>${bars(t)}</div>`:''}
+    <div class="card internal"><h3>Qualification at a glance</h3><table><tbody>${t.qualification.map(q=>`<tr><td class="k">${esc(q.k)}</td><td>${light(q.status)}</td></tr>`).join('')}</tbody></table></div>
+   </div></div>${processFlow(t)}`;
+}
+function compareTable(t){
+  const c=t.scope.compare; if(!c) return '';
+  return `<div class="card"><h3>Sites compared</h3><div style="overflow-x:auto"><table><thead><tr><th></th>${c.cols.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr><td class="k">${esc(r.k)}</td><td>${esc(r.a)}</td><td>${esc(r.b)} ${tb('buyer')} ${srcChips(t,r.src)}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function sub_scope(t){
+  return compareTable(t)+`<div class="grid g2"><div class="card"><h3>What is built and supplied</h3>${kvTable(t,t.scope.facts)}</div>
+   <div>${t.scope.technical?`<div class="card"><h3>Technical requirements</h3>${kvTable(t,t.scope.technical.map(x=>Object.assign({type:'buyer'},x)))}</div>`:''}
+</div></div>${(t.scope.figures||[]).length?`<div class="sechead" style="font-size:15px">Drawings from the tender documents</div><div class="grid g2">${figures(t)}</div>`:''}`;
+}
+function sub_qual(t){
+  return `<div class="card"><h3>Eligibility and suitability <span class="sub internal">status lights are SRW's assessment</span></h3><table><thead><tr><th>Requirement</th><th>What the buyer asks</th><th class="internal" style="width:150px">Status</th></tr></thead><tbody>${
+    t.qualification.map(q=>`<tr><td class="k">${esc(q.k)}</td><td>${esc(q.req)} ${tb(q.type==='assess'&&!isInt()?'gap':q.type)} ${srcChips(t,q.src)}${q.clar?`<div class="clar"><b>Clarified:</b> ${esc(q.clar)} ${srcChips(t,q.clar_src)}</div>`:''}</td><td class="internal">${light(q.status)}${q.note?`<div class="note">${esc(q.note)} ${srcChips(t,q.note_src)}</div>`:''}</td></tr>`).join('')
+  }</tbody></table></div>`;
+}
+function bars(t){
+  const max=Math.max(...t.evaluation.criteria.map(c=>c.weight));
+  return '<div class="bars">'+t.evaluation.criteria.map((c,i)=>`<div class="row"><div><b>${esc(c.name)}</b></div><div class="track"><div class="bar ${i?'q':''}" style="width:${c.weight/max*100}%"></div></div><div class="pct">${c.weight}%</div></div>`).join('')+'</div>';
+}
+function sub_eval(t){
+  const e=t.evaluation;
+  let h='';
+  if(e.criteria.length){
+    h+=`<div class="card illu"><span class="tag">SRW illustration</span><h3>${esc(t.evaluation.title||'Award criteria')} and weights</h3>${bars(t)}<p class="hint" style="margin:4px 0 0">Weights from ${srcChips(t,[...new Set(e.criteria.flatMap(c=>c.src))])}</p></div>`;
+    h+=`<div class="card"><h3>How each criterion is scored</h3><table><thead><tr><th>Criterion</th><th style="width:70px">Weight</th><th>Method</th></tr></thead><tbody>${e.criteria.map(c=>`<tr><td class="k">${esc(c.name)}</td><td><b>${c.weight}%</b></td><td>${esc(c.method)} ${tb('buyer')} ${srcChips(t,c.src)}</td></tr>`).join('')}</tbody></table></div>`;
+  } else {
+    h+=`<div class="card"><h3>Award criteria</h3><p style="margin:0" class="muted">No award criteria are stated in the documents available to us.</p></div>`;
+  }
+  h+=`<div class="card"><h3>Notes</h3>${factList(t,e.notes)}</div>`;
+  return h;
+}
+function payFlow(t){
+  const p=t.payments; if(!p) return '';
+  const cols=['#155a9c','#2d74b8','#4b8fcf','#1e9a56'];
+  return `<div class="card illu"><span class="tag">SRW illustration</span><h3>Payment and guarantee flow</h3>
+   <div class="pay">${p.steps.map((s,i)=>`<div style="flex:${s.pct};background:${cols[i%4]}">${s.pct}%</div>`).join('')}</div>
+   <div class="paylab">${p.steps.map(s=>`<div style="flex:${s.pct}">${esc(s.trigger)}</div>`).join('')}</div>
+   <div class="guar">${p.guarantees.map(g=>`<div><b>${esc(g.name)}</b>${esc(g.value)} ${srcChips(t,g.src)}</div>`).join('')}</div>
+   <p class="hint" style="margin:8px 0 0">Payment plan per ${srcChips(t,p.src)}. Percentages of the contract sum as printed; see Risks for the §6 / §13 down-payment conflict.</p></div>`;
+}
+function sub_contract(t){
+  return payFlow(t)+`<div class="card"><h3>Contract terms</h3><table><tbody>${t.contract.filter(c=>!hide(c)).map(c=>`<tr><td class="k">${esc(c.k)}</td><td>${esc(c.v)} ${tb(c.type)} ${srcChips(t,c.src)}${c.note?`<div class="note">${esc(c.note)}</div>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function sub_timeline(t){
+  return `<div class="grid g2"><div class="card illu"><span class="tag">SRW illustration</span><h3>Timeline</h3>${timelineBlock(t)}</div><div>${processFlow(t)}<div class="card"><h3>Time notes</h3><ul class="facts"><li>${esc(DATA.meta.time_note)}</li><li>${esc(DATA.meta.deadline_warning)}</li></ul></div></div></div>`;
+}
+function orgChart(t){
+  const roles=t.partners.roles;
+  return `<div class="card illu"><span class="tag">SRW illustration</span><h3>Partner structure (roles to fill)</h3><div class="org">
+    <div class="nd buyer"><b>${esc(t.buyer)}</b>Buyer</div><div class="vl"></div>
+    <div class="nd lead"><b>Bidder / EPC lead</b>${isInt()?'SRW Solarenergie GmbH or consortium':'Bidder or bidder group'}</div><div class="vl"></div>
+    <div class="roles">${roles.map(r=>`<div class="nd"><b>${esc(r.role)}</b><span class="small muted">${r.status==='open'?'open':esc(r.status)}</span></div>`).join('')}</div></div></div>`;
+}
+function sub_partners(t){
+  const P=t.partners;
+  const opts=P.options.filter(o=>!hide(o));
+  return orgChart(t)+`<div class="card"><h3>Roles needed</h3><p class="muted small" style="margin:0 0 6px">${esc(isInt()?P.intro:'No partner has been confirmed for any role.')}</p><table><thead><tr><th>Role</th><th>What the tender requires of it</th><th style="width:90px">Status</th></tr></thead><tbody>${P.roles.map(r=>`<tr><td class="k">${esc(r.role)}</td><td>${esc(r.need)} ${srcChips(t,r.src)}</td><td><span class="st st-open">Open</span></td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h3>Potential partners</h3><table><thead><tr><th>Name</th><th>Possible role</th><th>Notes</th></tr></thead><tbody>${opts.map(o=>`<tr class="${o.internal?'internal':''}"><td class="k">${esc(o.name)}</td><td>${esc(o.role)}</td><td>${esc(o.note)} ${o.internal?tb('assess'):''} ${srcChips(t,o.src)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function sub_risks(t){
+  return `<div class="card"><h3>Risks</h3>${factList(t,t.risks)}</div>
+   <div class="card"><h3>Inconsistencies and gaps in the documents</h3><table><thead><tr><th>Point</th><th>Document A</th><th>Document B</th><th style="width:220px">Status</th></tr></thead><tbody>${t.inconsistencies.map(i=>`<tr><td class="k">${esc(i.t)}</td><td>${esc(i.a)}</td><td>${esc(i.b)}</td><td><span class="st st-${i.status}">${esc(i.status)}</span>${i.note?`<div class="note">${esc(i.note)}</div>`:''}<div>${srcChips(t,i.src)}</div></td></tr>`).join('')}</tbody></table></div>
+   <div class="card internal"><h3>Open questions for the buyer</h3><ol style="margin:0;padding-left:20px">${t.questions.map(q=>`<li style="margin:5px 0">${esc(q.q)} ${srcChips(t,q.src)}</li>`).join('')}</ol></div>
+   ${assessBlock(t)}`;
+}
+function assessBlock(t){
+  const a=t.assessment; if(!a||!isInt()) return '';
+  return `<div class="card assess-box internal"><h3>SRW assessment ${tb('assess')} <span class="sub">internal only</span></h3>
+   ${a.fit.length?`<h4 style="margin:6px 0">Fit</h4>${kvTable(t,a.fit)}`:''}
+   ${a.options.length?`<h4 style="margin:14px 0 6px">Options ${srcChips(t,a.options_src)}</h4>${kvTable(t,a.options)}`:''}
+   ${a.next.length?`<h4 style="margin:14px 0 6px">Next steps ${srcChips(t,a.next_src)}</h4><table><thead><tr><th>When</th><th>What</th><th>Who</th></tr></thead><tbody>${a.next.map(n=>`<tr><td class="k">${esc(n.when)}</td><td>${esc(n.what)}</td><td>${esc(n.who)}</td></tr>`).join('')}</tbody></table>`:''}</div>`;
+}
+function sub_docs(t){
+  const docs=Object.entries(t.docs).filter(([k,d])=>isInt()||d.status!=='internal');
+  return `<div class="card"><h3>Source documents</h3><table><thead><tr><th>Ref</th><th>File</th><th>Contains</th><th style="width:100px">Status</th></tr></thead><tbody>${docs.map(([k,d])=>`<tr><td class="k" style="width:150px">${esc(d.label)}</td><td>${isInt()&&d.path?`<a href="${encodeURI(d.path)}" target="_blank">${esc(d.name)}</a>`:esc(d.name)}</td><td>${esc(d.contains)}</td><td><span class="st ${d.status==='current'?'st-resolved':d.status==='missing'?'st-open':'st-minor'}">${esc(d.status)}</span></td></tr>`).join('')}</tbody></table>${isInt()?'<p class="hint" style="margin:8px 0 0">Links are relative to E:\\SRW\\potential tenders\\Dashboard\\ and work when the page is opened from that folder.</p>':''}</div>`;
+}
+const SUBFN={summary:sub_summary,scope:sub_scope,qual:sub_qual,eval:sub_eval,contract:sub_contract,timeline:sub_timeline,partners:sub_partners,risks:sub_risks,docs:sub_docs};
+
+function renderTender(t){
+  let h=tenderHeader(t);
+  h+=`<div class="subtabs">${SUBS.map(([k,l])=>`<button data-s="${k}" class="${STATE.sub===k?'on':''}">${l}</button>`).join('')}<button data-s="full" class="full ${STATE.sub==='full'?'on':''}">Full view / print</button></div>`;
+  if(STATE.sub==='full'){
+    h+=SUBS.map(([k,l])=>`<div class="sechead" id="sec-${k}">${l}</div>`+SUBFN[k](t)).join('');
+  } else h+=`<div id="sec-${STATE.sub}">${SUBFN[STATE.sub](t)}</div>`;
+  return h;
+}
+function render(){
+  renderChrome();
+  const v=$('#view');
+  if(STATE.tab==='overview'){ v.innerHTML=renderOverview(); v.querySelectorAll('tr[data-open]').forEach(r=>r.onclick=()=>{STATE.tab=r.dataset.open;STATE.sub='summary';render();window.scrollTo(0,0);}); }
+  else { const t=DATA.tenders.find(x=>x.id===STATE.tab); v.innerHTML=renderTender(t); v.querySelectorAll('.subtabs button').forEach(b=>b.onclick=()=>{STATE.sub=b.dataset.s;render();}); }
+  buildIndex();
+}
+function lb(src){ $('#lbimg').src=src; $('#lb').style.display='flex'; }
+
+/* ---------- search ---------- */
+let INDEX=[];
+function buildIndex(){
+  INDEX=[];
+  const tmp=document.createElement('div');
+  const keepTab=STATE.tab, keepSub=STATE.sub;
+  tmp.innerHTML=renderOverview(); collect(tmp,'overview',null,'Overview');
+  DATA.tenders.forEach(t=>SUBS.forEach(([k,l])=>{ tmp.innerHTML=SUBFN[k](t); collect(tmp,t.id,k,t.short+' › '+l); }));
+  STATE.tab=keepTab; STATE.sub=keepSub;
+}
+function collect(root,tab,sub,where){
+  if(!isInt()) root.querySelectorAll('.internal').forEach(n=>n.remove());
+  root.querySelectorAll('li, tr, p, figcaption, .verdict, .st2').forEach(n=>{ if(n.querySelector('li,tr')) return; const tx=n.textContent.replace(/\s+/g,' ').trim(); if(tx.length>3) INDEX.push({tab,sub,where,tx}); });
+}
+function doSearch(q){
+  const r=$('#results');
+  q=q.trim(); if(q.length<2){ r.style.display='none'; return; }
+  const terms=q.toLowerCase().split(/\s+/);
+  const hits=INDEX.filter(e=>terms.every(w=>e.tx.toLowerCase().includes(w))).slice(0,60);
+  const re=new RegExp('('+terms.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');
+  r.innerHTML=`<h3>Search: “${esc(q)}” <span class="sub">${hits.length}${hits.length===60?'+':''} result(s) · press Esc to close</span></h3>`+(hits.length?hits.map((h,i)=>`<div class="hit" data-i="${i}"><div class="where">${esc(h.where)}</div><div>${esc(h.tx.length>260?h.tx.slice(0,260)+'…':h.tx).replace(re,'<mark>$1</mark>')}</div></div>`).join(''):'<p class="muted">No matches.</p>');
+  r.style.display='block';
+  r.querySelectorAll('.hit').forEach(el=>el.onclick=()=>{ const h=hits[+el.dataset.i]; STATE.tab=h.tab; if(h.sub) STATE.sub=h.sub; render(); r.style.display='none'; highlight(terms); });
+}
+function highlight(terms){
+  setTimeout(()=>{ const nodes=[...$('#view').querySelectorAll('li, td, p, figcaption')]; const n=nodes.find(x=>terms.every(w=>x.textContent.toLowerCase().includes(w))); if(n){ n.scrollIntoView({block:'center'}); n.classList.add('flash'); } },60);
+}
+$('#q').addEventListener('input',e=>doSearch(e.target.value));
+$('#q').addEventListener('keydown',e=>{ if(e.key==='Escape'){ e.target.value=''; doSearch(''); } });
+
+/* ---------- mode / load ---------- */
+document.querySelectorAll('#modesw button').forEach(b=>b.onclick=()=>{ MODE=b.dataset.m; render(); doSearch($('#q').value); });
+$('#loadbtn').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ DATA=JSON.parse(rd.result); render(); alert('Loaded '+f.name+' ('+DATA.meta.data_version+'). Images stay as embedded.'); }catch(err){ alert('Could not read JSON: '+err.message); } }; rd.readAsText(f); };
+
+/* ---------- init ---------- */
+const hp=new URLSearchParams(location.hash.slice(1)); if(hp.get('tab')) STATE.tab=hp.get('tab'); if(hp.get('sub')) STATE.sub=hp.get('sub'); if(hp.get('mode')&&BUILD_MODE==='internal') MODE=hp.get('mode');
+render();
+setInterval(tickCountdowns,1000);
+</script>
+</body>
+</html>
