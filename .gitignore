@@ -4,3 +4,5 @@ Dashboard/assets/*existing*
 Dashboard/assets/*full-1.png
 .~lock*
 ~$*
+Dashboard/__pycache__/
+Dashboard/SRW_Tender_Dashboard_*.html

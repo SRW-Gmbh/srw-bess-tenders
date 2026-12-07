@@ -6,9 +6,15 @@ Usage (from the Dashboard folder):
     python build.py --site       -> ../index.html for the GitHub Pages site (document links relative to repo root)
 
 To update a deadline after an addendum: edit tenders.json, then run build.py again.
+
+Languages: tenders.json is the English master. de.json holds the German text for
+every English text (ui_de.json for buttons and labels). The page opens in German
+and has a DE | EN switch. The build stops if a German text is missing or if any
+number differs between an English text and its German text.
 Alternatively open the HTML and use "Load JSON" (works without Python; images stay embedded).
 """
 import base64, copy, json, os, sys
+import i18n
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(HERE, "assets")
@@ -80,10 +86,27 @@ def build(partner=False, site=False):
                 for x in o:
                     fix(x)
         fix(data)
+    de_map = i18n.load_de()
+    data_de, missing = i18n.translate(data, de_map)
+    problems = []
+    for m in sorted(set(missing)):
+        problems.append("no German text for: " + m)
+    for en in i18n.strings(data):
+        if en in de_map:
+            a, b = i18n.check_numbers(en, de_map[en]), i18n.check_numbers(de_map[en], en)
+            if a or b:
+                problems.append(f"numbers differ {a} / {b}: {en}")
+    if problems:
+        print("\n".join(problems))
+        sys.exit("German check failed: fix de.json (" + str(len(problems)) + " problems)")
+    with open(os.path.join(HERE, "ui_de.json"), encoding="utf-8") as fh:
+        ui_de = json.load(fh)
     with open(os.path.join(HERE, "template.html"), encoding="utf-8") as fh:
         tpl = fh.read()
     js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
-    html = (tpl.replace("__DATA__", js(data))
+    html = (tpl.replace("__DATA_DE__", js(data_de))
+               .replace("__UI_DE__", js(ui_de))
+               .replace("__DATA__", js(data))
                .replace("__IMAGES__", js(load_images(data)))
                .replace("__MODE__", "partner" if partner else "internal"))
     if site:

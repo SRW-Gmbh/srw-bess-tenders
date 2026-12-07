@@ -4,6 +4,7 @@ Dashboard of the BESS tenders SRW Solarenergie GmbH is analysing, with the sourc
 
 **Open the dashboard:** the GitHub Pages link of this repository (Settings → Pages), or `index.html`.
 Every source chip and every file name in the dashboard opens the document in this repository.
+The dashboard opens in German; the **DE | EN** switch in the header changes the language (the choice is remembered in the browser).
 
 ## Tenders
 
@@ -20,6 +21,10 @@ Every source chip and every file name in the dashboard opens the document in thi
 1. Edit `Dashboard/tenders.json` on GitHub (pencil icon) – for example the `deadline`, `deadline_label` and the `timeline` entry of a tender.
 2. Commit. The workflow in `.github/workflows/pages.yml` rebuilds `index.html` and republishes the site within a few minutes.
 3. Put any new buyer document into the tender's folder and add it to that tender's `docs` list in `tenders.json`.
+4. German text: `tenders.json` is the English master. `Dashboard/de.json` holds the German text for each English text
+   (`Dashboard/ui_de.json` for buttons and labels). When you change or add an English text, add the same text with its
+   German version to `de.json`. The build stops and lists the text if a German version is missing or if any number
+   differs between the English and the German text.
 
 Locally: `python Dashboard/build.py --site` writes `index.html`; `python Dashboard/build.py` writes the internal file in `Dashboard/`.
 
