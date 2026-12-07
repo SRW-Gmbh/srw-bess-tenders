@@ -95,8 +95,8 @@ a.chip:hover{border-color:var(--brand2);color:var(--brand2)}
 .urg-red{color:var(--notmet)}.urg-amber{color:var(--partner)}.urg-ok{color:var(--met)}.urg-past{color:var(--faint)}
 .checked{margin-top:10px;font-size:12px;color:var(--muted);background:#f7f8fa;border:1px dashed var(--line);border-radius:8px;padding:6px 10px}
 /* subtabs */
-.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px}
-.subtabs button{border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:20px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.subtabs{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0 16px}
+.subtabs button{border:1px solid var(--line);background:#fff;padding:6px 9px;border-radius:20px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
 .subtabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .subtabs button.full{margin-left:auto;border-style:dashed}
 /* lists */
@@ -181,6 +181,25 @@ body.partner .internal{display:none!important}
   header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .b,.light i,.pay div,.bars .bar,.st{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+.stgwrap{display:flex;gap:10px;align-items:stretch}
+.stg{flex:1;border:1px solid #cfe0f2;border-radius:10px;background:#f4f8fd;padding:10px 12px}
+.stgh{font-weight:700;color:#0d3b6e;margin-bottom:6px}
+.stgs{display:flex;gap:8px;padding:5px 0;border-top:1px dashed #d6e3f1}
+.stgs:first-of-type{border-top:0}
+.stgs .n{font-size:11px;font-weight:700;color:#2d74b8;min-width:26px;padding-top:2px}
+.stgs .l{font-weight:600;font-size:13.5px}.stgs .d{font-size:12px;color:#5d6678}
+.stgarr{align-self:center;color:#8fb3db;font-size:20px}
+.origin{margin-top:10px;border:1px solid #f0c36d;background:#fff7e6;border-radius:8px;padding:8px 12px;font-size:13px}
+.origin b{color:#9a5b00}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 10px}
+.fs{background:linear-gradient(90deg,#155a9c,#2d74b8);color:#fff;border-radius:8px;padding:8px 12px;text-align:center;font-size:13px}
+.fs b{display:block}.fs span{opacity:.9}.fs .chip{background:#ffffff22;color:#fff;border-color:#ffffff55}
+.fs:last-child{background:linear-gradient(90deg,#1e9a56,#2fb36b)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dot{width:16px;height:16px;border-radius:50%;background:#d5dbe5;display:inline-block}.dot.in{background:#1e9a56}
+.dots .hint{margin-left:8px}
+@media (max-width:800px){.stgwrap{flex-direction:column}.stgarr{transform:rotate(90deg)}}
 </style>
 </head>
 <body>
@@ -221,7 +240,8 @@ const BUILD_MODE = "__MODE__";           // "internal" or "partner"
 let MODE = BUILD_MODE;
 let STATE = {tab:'overview', sub:'summary'};
 const SUBS_RAW = [['summary','Summary'],['scope','Scope & technical'],['qual','Qualification'],['eval','Evaluation'],['contract','Contract & guarantees'],['timeline','Timeline'],['partners','Partners'],['risks','Risks & questions'],['docs','Documents']];
-const subsL = () => SUBS_RAW.map(([k,l])=>[k,L(l)]);
+SUBS_RAW.splice(SUBS_RAW.length-1,0,['qa','Buyer Q&A']);
+const subsL = t => SUBS_RAW.filter(([k])=>k!=='qa'||(t&&t.qa)).map(([k,l])=>[k,L(l)]);
 const TYPE_LAB = {buyer:'Buyer fact',calc:'Our calculation',assess:'Our assessment',third:'Unverified / third party',gap:'Not stated'};
 const STATUS_LAB = {open:'open',resolved:'resolved',minor:'minor',current:'current',superseded:'superseded',internal:'internal',missing:'missing'};
 const stl = s => STATUS_LAB[s]!==undefined ? L(STATUS_LAB[s]) : s;
@@ -383,6 +403,30 @@ function processFlow(t){
   if(!t.process) return '';
   return `<div class="card illu"><span class="tag">${L('SRW illustration')}</span><h3>${esc(t.process.title)}</h3><div class="flow">${t.process.steps.map((s,i)=>`<div class="st2 ${/not stated|nicht angegeben/.test(s.date)?'gapd':''}"><div class="n">${L('STEP')} ${i+1}</div><div class="l">${esc(s.label)}</div><div class="d">${esc(s.date)}</div></div>`).join('')}</div><p class="hint" style="margin:6px 0 0">${L('Drawn by SRW from')} ${esc((t.process.steps.map(s=>s.src).filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).map(id=>(docOf(t,id)||{}).label||id)).join(', '))}.</p></div>`;
 }
+function stageDiagram(t){
+  const d=t.stages;
+  const col=(st,i)=>`<div class="stg"><div class="stgh">${esc(st.name)}</div>${st.steps.map((x,j)=>`<div class="stgs"><div class="n">${i+1}.${j+1}</div><div><div class="l">${esc(x.label)}</div><div class="d">${esc(x.date)} ${srcChips(t,x.src)}</div></div></div>`).join('')}</div>`;
+  return `<div class="card illu"><span class="tag">${L('SRW illustration')}</span><h3>${esc(d.title)}</h3>
+   <div class="stgwrap">${d.stages.map((st,i)=>col(st,i)).join('<div class="stgarr">&#9654;</div>')}</div>
+   <div class="origin"><b>${esc(d.origin.title)}</b> ${esc(d.origin.t)} ${tb('buyer')} ${srcChips(t,d.origin.src)}</div>
+   ${d.note?`<p class="hint" style="margin:6px 0 0">${esc(d.note)}</p>`:''}</div>`;
+}
+function selectionChart(t){
+  const s=t.evaluation.selection;
+  const N=s.illustrative_n||10, dots=[...Array(N)].map((_,i)=>`<span class="dot ${i<s.invited?'in':''}"></span>`).join('');
+  return `<div class="card illu"><span class="tag">${L('SRW illustration')}</span><h3>${esc(s.title)}</h3>
+   <div class="funnel">${s.steps.map((x,i)=>`<div class="fs" style="width:${100-i*14}%"><b>${esc(x.label)}</b><span>${esc(x.v)}</span> ${srcChips(t,x.src)}</div>`).join('')}</div>
+   <div class="dots">${dots}<span class="hint">${esc(s.dots_note)}</span></div></div>`;
+}
+function sub_qa(t){
+  const q=t.qa;
+  return `<div class="card"><h3>${L('Questions and answers with the buyer')}</h3><p class="hint" style="margin:0 0 8px">${esc(q.intro)} ${srcChips(t,q.intro_src)}</p>
+   <table><thead><tr><th style="width:30%">${L('Question')}</th><th>${L('Buyer answer')}</th><th style="width:150px">${L('Date / status')}</th></tr></thead><tbody>
+   ${q.items.map(x=>`<tr><td>${esc(x.q)}</td><td>${esc(x.a)} ${tb('buyer')} ${srcChips(t,x.src)}</td><td class="small">${esc(x.when)}</td></tr>`).join('')}</tbody></table></div>
+   <div class="card"><h3>${L('Still open')}</h3><table><thead><tr><th>${L('Question')}</th><th style="width:38%">${L('Status')}</th></tr></thead><tbody>
+   ${q.open.map(x=>`<tr><td>${esc(x.q)}</td><td>${esc(x.status)} ${tb(x.type||'gap')} ${srcChips(t,x.src)}</td></tr>`).join('')}</tbody></table>
+   ${q.deadline_note?`<p class="hint" style="margin:8px 0 0">${esc(q.deadline_note)} ${srcChips(t,q.deadline_src)}</p>`:''}</div>`;
+}
 function timelineBlock(t,compact){
   const items=t.timeline.slice();
   const now=Date.now();
@@ -408,13 +452,14 @@ function sub_summary(t){
    <div>
     ${s.verdict && isInt()?`<div class="card assess-box internal"><h3>${L('Verdict')} ${tb('assess')}</h3><div class="verdict">${esc(s.verdict.t)}</div><div style="margin-top:6px">${srcChips(t,s.verdict.src)}</div></div>`:''}
     <div class="card"><h3>${L('What is tendered')}</h3><p style="margin:0 0 8px">${esc(s.scope.t)} ${tb(s.scope.type)} ${srcChips(t,s.scope.src)}</p><p class="muted" style="margin:0">${esc(s.stage_note.t)} ${srcChips(t,s.stage_note.src)}</p></div>
+    ${s.keyfacts?`<div class="card"><h3>${L('Key facts from the notice')}</h3>${factList(t,s.keyfacts)}</div>`:''}
     <div class="card"><h3>${L('Main blockers and decisive requirements')}</h3>${factList(t,s.blockers)}</div>
    </div>
    <div>
     <div class="card"><h3>${L('Key dates')}</h3><table><tbody>${dls.filter(e=>!hide(e)).map(e=>`<tr><td class="k" style="width:190px">${esc(e.label)}</td><td>${esc(e.event)} ${e.date&&new Date(e.date)>Date.now()&&e.kind==='deadline'?cdSpan(e.date):''} ${tb(e.type)} ${srcChips(t,e.src)}</td></tr>`).join('')}</tbody></table></div>
     ${t.evaluation.criteria.length?`<div class="card illu"><span class="tag">${L('SRW illustration')}</span><h3>${esc(t.evaluation.title||L('Award criteria'))}</h3>${bars(t)}</div>`:''}
     <div class="card internal"><h3>${L('Qualification at a glance')}</h3><table><tbody>${t.qualification.map(q=>`<tr><td class="k">${esc(q.k)}</td><td>${light(q.status)}</td></tr>`).join('')}</tbody></table></div>
-   </div></div>${processFlow(t)}`;
+   </div></div>${t.stages?stageDiagram(t):processFlow(t)}`;
 }
 function compareTable(t){
   const c=t.scope.compare; if(!c) return '';
@@ -443,6 +488,7 @@ function sub_eval(t){
   } else {
     h+=`<div class="card"><h3>${L('Award criteria')}</h3><p style="margin:0" class="muted">${L('No award criteria are stated in the documents available to us.')}</p></div>`;
   }
+  if(e.selection) h+=selectionChart(t);
   h+=`<div class="card"><h3>${L('Notes')}</h3>${factList(t,e.notes)}</div>`;
   return h;
 }
@@ -459,19 +505,19 @@ function sub_contract(t){
   return payFlow(t)+`<div class="card"><h3>${L('Contract terms')}</h3><table><tbody>${t.contract.filter(c=>!hide(c)).map(c=>`<tr><td class="k">${esc(c.k)}</td><td>${esc(c.v)} ${tb(c.type)} ${srcChips(t,c.src)}${c.note?`<div class="note">${esc(c.note)}</div>`:''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function sub_timeline(t){
-  return `<div class="grid g2"><div class="card illu"><span class="tag">${L('SRW illustration')}</span><h3>${L('Timeline')}</h3>${timelineBlock(t)}</div><div>${processFlow(t)}<div class="card"><h3>${L('Time notes')}</h3><ul class="facts"><li>${esc(DATA.meta.time_note)}</li><li>${esc(DATA.meta.deadline_warning)}</li></ul></div></div></div>`;
+  return `<div class="grid g2"><div class="card illu"><span class="tag">${L('SRW illustration')}</span><h3>${L('Timeline')}</h3>${timelineBlock(t)}</div><div>${t.stages?stageDiagram(t):processFlow(t)}<div class="card"><h3>${L('Time notes')}</h3><ul class="facts"><li>${esc(DATA.meta.time_note)}</li><li>${esc(DATA.meta.deadline_warning)}</li></ul></div></div></div>`;
 }
 function orgChart(t){
   const roles=t.partners.roles;
   return `<div class="card illu"><span class="tag">${L('SRW illustration')}</span><h3>${L('Partner structure (roles to fill)')}</h3><div class="org">
     <div class="nd buyer"><b>${esc(t.buyer)}</b>${L('Buyer')}</div><div class="vl"></div>
-    <div class="nd lead"><b>${L('Bidder / EPC lead')}</b>${isInt()?L('SRW Solarenergie GmbH or consortium'):L('Bidder or bidder group')}</div><div class="vl"></div>
+    <div class="nd lead"><b>${L('Bidder / EPC lead')}</b>${isInt()?(t.partners.lead||L('SRW Solarenergie GmbH or consortium')):L('Bidder or bidder group')}</div><div class="vl"></div>
     <div class="roles">${roles.map(r=>`<div class="nd"><b>${esc(r.role)}</b><span class="small muted">${esc(stl(r.status))}</span></div>`).join('')}</div></div></div>`;
 }
 function sub_partners(t){
   const P=t.partners;
   const opts=P.options.filter(o=>!hide(o));
-  return orgChart(t)+`<div class="card"><h3>${L('Roles needed')}</h3><p class="muted small" style="margin:0 0 6px">${esc(isInt()?P.intro:L('No partner has been confirmed for any role.'))}</p><table><thead><tr><th>${L('Role')}</th><th>${L('What the tender requires of it')}</th><th style="width:90px">${L('Status')}</th></tr></thead><tbody>${P.roles.map(r=>`<tr><td class="k">${esc(r.role)}</td><td>${esc(r.need)} ${srcChips(t,r.src)}</td><td><span class="st st-open">${L('Open')}</span></td></tr>`).join('')}</tbody></table></div>
+  return orgChart(t)+`<div class="card"><h3>${L('Roles needed')}</h3><p class="muted small" style="margin:0 0 6px">${esc(isInt()?P.intro:L('No partner has been confirmed for any role.'))}${isInt()&&P.intro_src?' '+srcChips(t,P.intro_src):''}</p><table><thead><tr><th>${L('Role')}</th><th>${L('What the tender requires of it')}</th><th style="width:90px">${L('Status')}</th></tr></thead><tbody>${P.roles.map(r=>`<tr><td class="k">${esc(r.role)}</td><td>${esc(r.need)} ${srcChips(t,r.src)}</td><td><span class="st st-open">${L('Open')}</span></td></tr>`).join('')}</tbody></table></div>
   <div class="card"><h3>${L('Potential partners')}</h3><table><thead><tr><th>${L('Name')}</th><th>${L('Possible role')}</th><th>${L('Notes')}</th></tr></thead><tbody>${opts.map(o=>`<tr class="${o.internal?'internal':''}"><td class="k">${esc(o.name)}</td><td>${esc(o.role)}</td><td>${esc(o.note)} ${o.internal?tb('assess'):''} ${srcChips(t,o.src)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function sub_risks(t){
@@ -491,13 +537,13 @@ function sub_docs(t){
   const docs=Object.entries(t.docs).filter(([k,d])=>isInt()||d.status!=='internal');
   return `<div class="card"><h3>${L('Source documents')}</h3><table><thead><tr><th>${L('Ref')}</th><th>${L('File')}</th><th>${L('Contains')}</th><th style="width:100px">${L('Status')}</th></tr></thead><tbody>${docs.map(([k,d])=>`<tr><td class="k" style="width:150px">${esc(d.label)}</td><td>${isInt()&&d.path?`<a href="${encodeURI(d.path)}" target="_blank">${esc(d.name)}</a>`:esc(d.name)}</td><td>${esc(d.contains)}</td><td><span class="st ${d.status==='current'?'st-resolved':d.status==='missing'?'st-open':'st-minor'}">${esc(stl(d.status))}</span></td></tr>`).join('')}</tbody></table>${isInt()?'<p class="hint" style="margin:8px 0 0">'+L('Each file name opens the original document.')+'</p>':''}</div>`;
 }
-const SUBFN={summary:sub_summary,scope:sub_scope,qual:sub_qual,eval:sub_eval,contract:sub_contract,timeline:sub_timeline,partners:sub_partners,risks:sub_risks,docs:sub_docs};
+const SUBFN={summary:sub_summary,scope:sub_scope,qual:sub_qual,eval:sub_eval,contract:sub_contract,timeline:sub_timeline,partners:sub_partners,risks:sub_risks,qa:sub_qa,docs:sub_docs};
 
 function renderTender(t){
   let h=tenderHeader(t);
-  h+=`<div class="subtabs">${subsL().map(([k,l])=>`<button data-s="${k}" class="${STATE.sub===k?'on':''}">${l}</button>`).join('')}<button data-s="full" class="full ${STATE.sub==='full'?'on':''}">${L('Full view / print')}</button></div>`;
+  h+=`<div class="subtabs">${subsL(t).map(([k,l])=>`<button data-s="${k}" class="${STATE.sub===k?'on':''}">${l}</button>`).join('')}<button data-s="full" class="full ${STATE.sub==='full'?'on':''}">${L('Full view / print')}</button></div>`;
   if(STATE.sub==='full'){
-    h+=subsL().map(([k,l])=>`<div class="sechead" id="sec-${k}">${l}</div>`+SUBFN[k](t)).join('');
+    h+=subsL(t).map(([k,l])=>`<div class="sechead" id="sec-${k}">${l}</div>`+SUBFN[k](t)).join('');
   } else h+=`<div id="sec-${STATE.sub}">${SUBFN[STATE.sub](t)}</div>`;
   return h;
 }
@@ -517,7 +563,7 @@ function buildIndex(){
   const tmp=document.createElement('div');
   const keepTab=STATE.tab, keepSub=STATE.sub;
   tmp.innerHTML=renderOverview(); collect(tmp,'overview',null,L('Overview'));
-  DATA.tenders.forEach(t=>subsL().forEach(([k,l])=>{ tmp.innerHTML=SUBFN[k](t); collect(tmp,t.id,k,t.short+' › '+l); }));
+  DATA.tenders.forEach(t=>subsL(t).forEach(([k,l])=>{ tmp.innerHTML=SUBFN[k](t); collect(tmp,t.id,k,t.short+' › '+l); }));
   STATE.tab=keepTab; STATE.sub=keepSub;
 }
 function collect(root,tab,sub,where){

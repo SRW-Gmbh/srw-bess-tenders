@@ -36,23 +36,37 @@
    "buyer": "SWN Stadtwerke Neumünster GmbH",
    "buyer_contact": "Michael Rieper, EKEinkauf@swn.net, +49 4321 202240",
    "size": "16 MW / approx. 45 MWh",
-   "procedure": "SektVO negotiated procedure with prior call for competition (two stages)",
-   "ids": "DTVP pid 2652691 · notice ID CXCP5YDYYW88V · subreport ELViS E74335345",
+   "procedure": "SektVO negotiated procedure with prior call for competition (two stages); type: works (Bauleistungen); 3 applicants invited to stage 2",
+   "ids": "TED 798721-2026 (OJ S 223/2026) · DTVP pid 2652691 · notice ID CXCP5YDYYW88V · subreport ELViS E74335345",
    "deadline": "2026-12-14T09:00:00+01:00",
-   "deadline_label": "Stage 1 request to participate: 14 Dec 2026, 09:00 (DTVP) / 10:00 (ELViS)",
+   "deadline_label": "Stage 1 application: 14 Dec 2026, 10:00 (TED notice) · DTVP shows 09:00: submit before 09:00",
    "deadline_src": [
-    "N_DTVP|p. 2 'Deadlines'",
-    "SCAN|§6"
+    "N_TED|5.1.12, p. 4",
+    "N_DTVP|p. 2 'Deadlines'"
    ],
-   "status": "Stage 1 open · go/no-go pending (planned 7 Dec)",
-   "blocker": "References (>5 MW and ≥ EUR 5 m each, 2020–2026) and § 55 SektVO origin-of-goods rule",
-   "last_checked": "2026-12-06",
-   "checked_note": "All files in the Neumuenster_SWN_16MW folder read on 6 Dec 2026. The buyer's email answers are not in the folder; they are taken from the SRW report of 4 Dec. Full documents need a subreport ELViS login; the platform was not re-checked after 3 Dec.",
+   "status": "Stage 1 open · 7 Dec: Georg decided a German EPC partner applies as lead, SRW supplies battery system and design · no partner agreed yet",
+   "blocker": "Only 3 applicants invited, ranked on references (50%: >5 MW, ≥ EUR 5 m, max 4) and supply security (50%: binding COD 2028); § 55 SektVO origin-of-goods rule",
+   "last_checked": "2026-12-07",
+   "checked_note": "TED notice 798721-2026 and the Rieper correspondence file read in full on 7 Dec 2026; all other files in the folder were read on 6 Dec. The question deadline (7 Dec 2026, 10:00) has passed. DTVP and subreport ELViS were not re-checked after 3 Dec.",
    "docs": {
+    "N_TED": {
+     "name": "2026-OJS223-00798721-de-ts.pdf",
+     "path": "../Neumuenster_SWN_16MW/2026-OJS223-00798721-de-ts.pdf",
+     "contains": "Full TED notice 798721-2026 (OJ S 223/2026, published 17 Nov 2026), German, 7 pages: description, works type, GPA/SME flags, suitability and selection criteria 5.1.9, award 5.1.10, deadlines and submission address 5.1.11–5.1.12, review body. Main source for the application requirements.",
+     "status": "current",
+     "label": "TED notice"
+    },
+    "N_QA": {
+     "name": "Neumuenster_Rieper_Correspondence_Dec2026.md",
+     "path": "../Neumuenster_SWN_16MW/Neumuenster_Rieper_Correspondence_Dec2026.md",
+     "contains": "Written answers of the buyer (Michael Rieper) to SRW's questions, verbatim, recorded 7 Dec 2026; reply dates recorded only where given; SRW's drafted follow-up questions of 7 Dec.",
+     "status": "current",
+     "label": "Rieper Q&A"
+    },
     "N_DTVP": {
      "name": "CXCP5YDYYW88V _ Supply, installation and commissioning of a battery energy storage system (BESS) _ www.dtvp.de.pdf",
      "path": "../Neumuenster_SWN_16MW/CXCP5YDYYW88V _ Supply, installation and commissioning of a battery energy storage system (BESS) _ www.dtvp.de.pdf",
-     "contains": "DTVP notice page (English machine view), saved 3 Dec 2026 14:40: buyer, contact, description, place, deadline, CPV. 3 pages.",
+     "contains": "DTVP notice page (English machine view), saved 3 Dec 2026 14:40: buyer, contact, description, place, deadline, CPV. 3 pages. Incomplete (no sections 5.1.9–5.1.12); the TED notice replaces it as the main source for the application requirements.",
      "status": "current",
      "label": "DTVP notice"
     },
@@ -62,13 +76,6 @@
      "contains": "Site plan 'BESS layout', Rev 06 of 08/09/26, 1:250@A1, drawn by LiBrick ESS GmbH: 9 containers, 3 inverters, 20 kV station, noise wall, system data. The only document released without login.",
      "status": "current",
      "label": "Site plan Rev 06"
-    },
-    "N_MAIL": {
-     "name": "Buyer email answers (Michael Rieper), 4 Dec 2026",
-     "path": null,
-     "contains": "Answers to SRW's platform message of 3 Dec: submission form, references, bidder groups, § 55 SektVO, language, question deadline. NOT in the folder: quoted from the SRW report.",
-     "status": "missing",
-     "label": "Buyer email 4 Dec"
     },
     "N_REP": {
      "name": "SRW_Tender_Report_Neumuenster_BESS_16MW_for_Georg_4Dec2026.docx / .pdf",
@@ -97,96 +104,130 @@
      "contains": "Platform vs DTVP times, download log, ELViS status",
      "status": "internal",
      "label": "DTVP scan 3 Dec"
+    },
+    "SRW_DEC": {
+     "name": "SRW decision of 7 Dec 2026 (Georg Hetzmannseder)",
+     "path": null,
+     "contains": "Georg's go decision and partner structure of 7 Dec 2026, as passed on in Mufaddal Kapasi's dashboard update brief of 7 Dec 2026. No written record in the folder.",
+     "status": "internal",
+     "label": "SRW decision 7 Dec"
     }
    },
    "summary": {
     "scope": {
      "t": "Turnkey delivery, construction and commissioning of a 16 MW / approx. 45 MWh BESS on SWN's own site at Bismarckstraße 51, 24534 Neumünster, including foundation slab, noise barrier, the 20 kV transfer station to the grid operator, and maintenance. SWN provides the civil engineering work. Building permit already granted.",
      "src": [
+      "N_TED|2.1 / 5.1, p. 1–2",
       "N_DTVP|p. 1–2 'Description of the service'"
      ],
      "type": "buyer"
     },
     "stage_note": {
-     "t": "Stage 1 is only a request to participate (self-written application letter with evidence). Selected applicants receive the tender documents later and bid in stage 2.",
+     "t": "Stage 1 is only an application (self-written letter with the 5.1.9 evidence; no other documents exist for stage 1). Exactly 3 applicants are invited to bid; invitations to bid are expected to be sent on 16 Dec 2026. In stage 2 the offers follow the specification and the contract is awarded to the most economical offer.",
      "src": [
-      "N_DTVP|p. 1 'Award procedure'",
-      "N_MAIL|submission"
+      "N_TED|5.1.9 p. 3–4, 5.1.10, 5.1.12",
+      "N_QA|§3"
      ],
      "type": "buyer"
     },
     "blockers": [
      {
-      "t": "References: each more than 5 MW and at least EUR 5 million, completed between 1 Jan 2020 and 2026; maximum four.",
+      "t": "Only 3 applicants are invited to stage 2 (minimum and maximum 3). Selection uses two weighted criteria: references 50% and supply security 50%.",
       "src": [
-       "N_MAIL|references"
+       "N_TED|5.1.9 p. 3–4"
       ],
       "type": "buyer"
      },
      {
-      "t": "Origin of goods (§ 55 (1) SektVO): buyer reserves the right to reject offers where more than 50% of the goods value comes from non-EEA countries without a market-access agreement (such as the WTO GPA); references of such a manufacturer cannot be borrowed (§ 47 SektVO).",
+      "t": "References: battery storage projects > 5 MW and ≥ EUR 5 million, 2020 to 2026, completion not before 1 Jan 2020; projects in progress count if battery containers and/or skids are already installed on site; maximum 4; each scored up to 100 points (max 400).",
       "src": [
-       "N_MAIL|bidder groups"
+       "N_TED|5.1.9 p. 3",
+       "N_QA|§2 'Zu 1'"
       ],
       "type": "buyer"
      },
      {
-      "t": "German only. No form: the application letter is written by the applicant, with the evidence named in section 5.1.9 of the notice, which we do not have.",
+      "t": "Supply security: delivery time COD 2028 and a binding commitment to commission in 2028.",
       "src": [
-       "N_MAIL|language, submission"
+       "N_TED|5.1.9 p. 4"
       ],
       "type": "buyer"
      },
      {
-      "t": "Full eForms notice (sections 5.1.9 to 5.1.12: suitability, selection, award criteria) is not available to us; ELViS needs a login.",
+      "t": "Origin of goods (§ 55 (1) SektVO): for supply contracts the buyer may reject offers and applications where more than 50% of the goods value comes from third countries without EEA membership or a market-access agreement (such as the GPA); relying on references of such a manufacturer (§ 47 SektVO) is excluded.",
       "src": [
-       "SCAN|§4.1, §9",
-       "N_REP|§7"
+       "N_QA|§2 'Zu 2'"
       ],
-      "type": "gap"
+      "type": "buyer"
+     },
+     {
+      "t": "German only; self-written application letter (no form) with the 5.1.9 evidence, submitted electronically.",
+      "src": [
+       "N_QA|§2 'Zu 3', §3",
+       "N_TED|5.1.12"
+      ],
+      "type": "buyer"
      }
     ],
     "verdict": {
-     "t": "Realistic only through a consortium or partner who holds qualifying references and offers mostly EEA/GPA-origin goods. SRW alone, or SRW with an Indian supplier, does not pass stage 1 as things stand.",
+     "t": "Realistic only with a German EPC partner who holds documented BESS references above 5 MW and EUR 5 million and can commit to COD 2028; SRW's part is the battery system and design. With only 3 places, the references decide stage 1. No partner is agreed yet.",
      "src": [
-      "N_REP|§1, §5"
+      "SRW_DEC",
+      "N_TED|5.1.9"
      ],
      "type": "assess",
      "internal": true
-    }
-   },
-   "process": {
-    "title": "Two-stage negotiated procedure (SektVO)",
-    "steps": [
+    },
+    "keyfacts": [
      {
-      "label": "Questions to buyer",
-      "date": "until 7 Dec, 10:00",
-      "src": "N_MAIL"
+      "t": "Type of contract: works (Bauleistungen); main CPV 45311000 installation of electrical systems, additional CPV 31422000 battery packs.",
+      "src": [
+       "N_TED|2.1.1, 5.1.1"
+      ],
+      "type": "buyer"
      },
      {
-      "label": "Request to participate (stage 1)",
-      "date": "14 Dec, 09:00 DTVP / 10:00 ELViS",
-      "src": "N_DTVP"
+      "t": "The procurement is not covered by the WTO Government Procurement Agreement (GPA).",
+      "src": [
+       "N_TED|5.1.6"
+      ],
+      "type": "buyer"
      },
      {
-      "label": "Buyer selects candidates",
-      "date": "method and number not stated",
-      "src": ""
+      "t": "Suitable for small and medium-sized enterprises (SMEs): yes. Participation is not reserved.",
+      "src": [
+       "N_TED|5.1.6"
+      ],
+      "type": "buyer"
      },
      {
-      "label": "Tender documents to selected applicants (stage 2)",
-      "date": "not stated",
-      "src": ""
+      "t": "Award in stage 2: type 'cost'; the contract is awarded to the most economical offer.",
+      "src": [
+       "N_TED|5.1.10"
+      ],
+      "type": "buyer"
      },
      {
-      "label": "Offers and negotiation",
-      "date": "not stated",
-      "src": ""
+      "t": "Application deadline 14 Dec 2026, 10:00 (UTC+01:00) per TED; DTVP shows 09:00. Electronic submission in German to https://www.subreport.de/E74335345.",
+      "src": [
+       "N_TED|5.1.12",
+       "N_DTVP|p. 2"
+      ],
+      "type": "buyer"
      },
      {
-      "label": "Award and contract",
-      "date": "not stated",
-      "src": ""
+      "t": "Award is subject to approvals still outstanding (§ 57 SektVO).",
+      "src": [
+       "N_TED|2.1.4"
+      ],
+      "type": "buyer"
+     },
+     {
+      "t": "Variants not allowed; several offers per bidder not allowed; names of staff not required.",
+      "src": [
+       "N_TED|5.1.6, 5.1.12"
+      ],
+      "type": "buyer"
      }
     ]
    },
@@ -359,137 +400,293 @@
    },
    "qualification": [
     {
-     "k": "References",
-     "req": "Each reference: more than 5 MW and at least EUR 5 million, completed between 1 Jan 2020 and 2026; maximum four. Type of project not stated.",
+     "k": "References (weight 50%)",
+     "req": "Battery storage projects > 5 MW and ≥ EUR 5 million, 2020 to 2026; completion not before 1 Jan 2020; projects in progress count if battery containers and/or skids are already installed on site; maximum 4. Each reference is scored separately (up to 100 points) and the points are added (max 400; fewer references lower the maximum). Each must state: project name, period, location (address or coordinates), photos, contacts (email and phone) of two client persons, cell type and manufacturer, power and capacity, voltage at the grid connection point, plant controller (EZA-Regler) per VDE-AR-N 4110/4120, grid-forming inverters, black-start capability, maintenance services provided or contracted, foundation slab and noise wall work. The specific scoring is in a call for participation dated 13.11.2026, which is not in our files.",
      "src": [
-      "N_MAIL|references"
+      "N_TED|5.1.9 p. 3–4",
+      "N_QA|§2 'Zu 1'"
      ],
      "type": "buyer",
      "status": "partner",
-     "note": "SRW has no reference of this size; a partner with references is needed.",
+     "note": "SRW has no reference of this size; a partner with documented BESS references is needed.",
      "note_src": [
       "N_REP|§1"
      ]
     },
     {
-     "k": "Origin of goods",
-     "req": "Buyer reserves § 55 (1) SektVO: may reject applications and offers for supply contracts where more than 50% of the goods value comes from third countries outside the EEA with no market-access agreement (e.g. WTO GPA). Relying on references of such a manufacturer (Eignungsleihe, § 47 SektVO) is therefore not possible.",
+     "k": "Supply security (weight 50%)",
+     "req": "Delivery time COD 2028; binding commitment to commissioning in 2028.",
      "src": [
-      "N_MAIL|bidder groups"
+      "N_TED|5.1.9 p. 4"
      ],
      "type": "buyer",
      "status": "partner",
-     "note": "Goods mostly of Indian or Chinese origin are exposed; EEA/GPA-origin goods are not. India is a GPA observer, not a party (research in SRW report, not legal advice).",
+     "note": "Needs a binding COD 2028 commitment backed by the battery supplier's delivery time and the EPC lead.",
+     "note_src": []
+    },
+    {
+     "k": "Commercial register",
+     "req": "Proof of entry in the professional and commercial register; applicants based in another EU state submit the comparable certificates of that state.",
+     "src": [
+      "N_TED|5.1.9 p. 3"
+     ],
+     "type": "buyer",
+     "status": "met",
+     "note": "SRW: Austrian commercial register extract.",
      "note_src": [
-      "N_REP|§4"
+      "N_REP|§1"
+     ]
+    },
+    {
+     "k": "Tax clearance",
+     "req": "Certificate of the competent office that the applicant has met its tax and levy obligations (comparable EU certificate accepted).",
+     "src": [
+      "N_TED|5.1.9 p. 3"
+     ],
+     "type": "buyer",
+     "status": "unknown",
+     "note": "To be requested from the Austrian tax office for each group member.",
+     "note_src": []
+    },
+    {
+     "k": "Insolvency declaration",
+     "req": "Declaration that the applicant is not in insolvency or liquidation, or that no circumstances call its reliability into question.",
+     "src": [
+      "N_TED|5.1.9 p. 3"
+     ],
+     "type": "buyer",
+     "status": "met",
+     "note": "Self-declaration.",
+     "note_src": []
+    },
+    {
+     "k": "Company profile and staff",
+     "req": "Information on company profile, company size and total staff.",
+     "src": [
+      "N_TED|5.1.9 p. 3"
+     ],
+     "type": "buyer",
+     "status": "met",
+     "note": "Per group member.",
+     "note_src": []
+    },
+    {
+     "k": "Battery turnover",
+     "req": "Turnover in battery storage (> 5 MW) of ≥ EUR 5 million in 2020 to 2026.",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "type": "buyer",
+     "status": "unknown",
+     "note": "SRW's battery turnover not checked against documents; the EPC lead may need to bring it.",
+     "note_src": []
+    },
+    {
+     "k": "Average total turnover",
+     "req": "Declaration of the company's total annual turnover for 2023, 2024 and 2025.",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "type": "buyer",
+     "status": "met",
+     "note": "Per group member.",
+     "note_src": []
+    },
+    {
+     "k": "Quality measures",
+     "req": "Execution to current European and German standards and rules (self-declaration).",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "type": "buyer",
+     "status": "met",
+     "note": "Self-declaration.",
+     "note_src": []
+    },
+    {
+     "k": "ISO 9001",
+     "req": "Certification to ISO 9001 (listed under the heading for environmental management certificates).",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "type": "buyer",
+     "status": "unknown",
+     "note": "Check SRW's and the partner's certificates.",
+     "note_src": []
+    },
+    {
+     "k": "ISO/IEC 27001",
+     "req": "Information security management system according to ISO/IEC 27001.",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "type": "buyer",
+     "status": "unknown",
+     "note": "Check whether SRW or the partner is certified.",
+     "note_src": []
+    },
+    {
+     "k": "Ability to supply an outdoor container BESS",
+     "req": "Ability to supply, install and commission an outdoor container battery storage system with a connection power > 5 MWel (for example an extract from the delivery programme or product catalogue).",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "type": "buyer",
+     "status": "partner",
+     "note": "Battery manufacturer's product catalogue (e.g. a 5 MWh 20 ft container class).",
+     "note_src": [
+      "N_REP|§3"
+     ]
+    },
+    {
+     "k": "No exclusion grounds",
+     "req": "Declaration that no grounds for exclusion under §§ 123 and 124 GWB apply.",
+     "src": [
+      "N_TED|2.1.6"
+     ],
+     "type": "buyer",
+     "status": "met",
+     "note": "Self-declaration.",
+     "note_src": []
+    },
+    {
+     "k": "Origin of goods",
+     "req": "§ 55 (1) SektVO: applications and offers for supply contracts may be rejected where more than 50% of the goods value comes from third countries without EEA membership or market-access agreement (such as the GPA); references of such a manufacturer cannot be relied on (§ 47 SektVO).",
+     "src": [
+      "N_QA|§2 'Zu 2', §5"
+     ],
+     "type": "buyer",
+     "status": "partner",
+     "note": "Keep the third-country goods share at 50% or less; how the share is calculated is still open.",
+     "note_src": [
+      "N_QA|reading notes"
      ]
     },
     {
      "k": "Bidder groups",
-     "req": "Possible in principle; for groups from abroad the buyer points to § 55 (1) SektVO.",
+     "req": "Possible; references of a member are recognised even if it is based outside the EEA, but not if more than 50% of the goods value comes from such third countries. An Austrian bidder or group is treated like a German one.",
      "src": [
-      "N_MAIL|bidder groups"
+      "N_QA|§2 'Zu 2', §5"
      ],
      "type": "buyer",
      "status": "met",
-     "note": "A consortium route is open.",
+     "note": "The consortium route is open.",
      "note_src": []
     },
     {
-     "k": "Application form",
-     "req": "Self-written standard letter (no form provided) with the information, evidence and declarations named in section 5.1.9 of the notice, sent to the electronic address in the notice.",
+     "k": "Form and language",
+     "req": "Self-written application letter (no form) with the 5.1.9 information, evidence and declarations; German only; electronic submission to https://www.subreport.de/E74335345.",
      "src": [
-      "N_MAIL|submission"
-     ],
-     "type": "buyer",
-     "status": "unknown",
-     "note": "Section 5.1.9 not available to us, so the full evidence list is unknown.",
-     "note_src": [
-      "N_REP|§7"
-     ]
-    },
-    {
-     "k": "Language",
-     "req": "German only",
-     "src": [
-      "N_MAIL|language"
+      "N_QA|§2 'Zu 3', §3",
+      "N_TED|5.1.12"
      ],
      "type": "buyer",
      "status": "met",
-     "note": "SRW works in German.",
-     "note_src": []
-    },
-    {
-     "k": "Financial standing",
-     "req": "Not stated in the documents we have (in section 5.1.9 of the eForms notice).",
-     "src": [
-      "N_REP|§7"
-     ],
-     "type": "gap",
-     "status": "unknown",
-     "note": "",
-     "note_src": []
-    },
-    {
-     "k": "Trade register, certificates",
-     "req": "Not stated in the documents we have.",
-     "src": [
-      "N_REP|§7"
-     ],
-     "type": "gap",
-     "status": "unknown",
-     "note": "",
-     "note_src": []
-    },
-    {
-     "k": "Insurance",
-     "req": "Not stated (stage 2 or section 5.1.9).",
-     "src": [
-      "N_REP|§7"
-     ],
-     "type": "gap",
-     "status": "unknown",
-     "note": "",
-     "note_src": []
-    },
-    {
-     "k": "Selection for stage 2",
-     "req": "Selection method and number of candidates not stated.",
-     "src": [
-      "N_REP|§7"
-     ],
-     "type": "gap",
-     "status": "unknown",
      "note": "",
      "note_src": []
     }
    ],
    "evaluation": {
-    "criteria": [],
+    "title": "Selection criteria for stage 2 (application)",
+    "criteria": [
+     {
+      "name": "References",
+      "weight": 50,
+      "method": "Up to 4 references, each scored up to 100 points; points added to a total of max 400. Specific scoring per the call for participation of 13.11.2026 (not in our files).",
+      "src": [
+       "N_TED|5.1.9 p. 3–4"
+      ]
+     },
+     {
+      "name": "Supply security",
+      "weight": 50,
+      "method": "Delivery time COD 2028; binding commitment to commissioning in 2028. Scoring method not stated in the notice.",
+      "src": [
+       "N_TED|5.1.9 p. 4"
+      ]
+     }
+    ],
+    "selection": {
+     "title": "Who gets to bid: 3 of N applicants",
+     "steps": [
+      {
+       "label": "All applicants",
+       "v": "number N not known",
+       "src": []
+      },
+      {
+       "label": "Scored on the two criteria",
+       "v": "references 50% · supply security 50%",
+       "src": [
+        "N_TED|5.1.9"
+       ]
+      },
+      {
+       "label": "3 invited to bid",
+       "v": "minimum 3, maximum 3; invitations expected 16 Dec 2026",
+       "src": [
+        "N_TED|5.1.9, 5.1.12"
+       ]
+      },
+      {
+       "label": "Award",
+       "v": "most economical offer",
+       "src": [
+        "N_TED|5.1.10"
+       ]
+      }
+     ],
+     "invited": 3,
+     "illustrative_n": 10,
+     "dots_note": "Illustration with 10 applicants; the real number is not known."
+    },
     "notes": [
      {
-      "t": "Award criteria and weights: not stated in the documents available to us (sections 5.1.10 to 5.1.12 of the eForms notice).",
+      "t": "How the 400 reference points and the supply-security criterion are combined into one ranking is not stated in the notice; it refers to the call for participation of 13.11.2026.",
       "src": [
-       "N_REP|§7"
+       "N_TED|5.1.9 p. 3–4"
       ],
       "type": "gap"
      },
      {
-      "t": "Tendigo's automatic summary shows 'lowest price, 100%'. Not verified.",
+      "t": "The buyer wrote that no documents other than the notice are available for the application stage.",
       "src": [
-       "N_REP|§2 (Tendigo)"
+       "N_QA|§3"
       ],
-      "type": "third"
+      "type": "buyer"
+     },
+     {
+      "t": "Stage 2 award criterion: type 'cost'; award to the most economical offer. Detailed award criteria are not stated.",
+      "src": [
+       "N_TED|5.1.10"
+      ],
+      "type": "buyer"
      }
     ]
    },
    "contract": [
     {
      "k": "Contract type",
-     "v": "Notice: construction work. The buyer's email cites the § 55 SektVO rule for supply contracts. Which applies is not stated.",
+     "v": "Works (Bauleistungen) per the TED notice. The buyer's answer cites the § 55 SektVO rule for supply contracts.",
      "src": [
-      "N_DTVP|p. 1",
-      "N_MAIL|bidder groups"
+      "N_TED|2.1.1, 5.1.1",
+      "N_QA|§2 'Zu 2'"
+     ],
+     "type": "buyer"
+    },
+    {
+     "k": "Commissioning",
+     "v": "Binding commitment to commissioning (COD) in 2028 is a selection criterion.",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "type": "buyer"
+    },
+    {
+     "k": "Approvals",
+     "v": "Award subject to approvals still outstanding (§ 57 SektVO).",
+     "src": [
+      "N_TED|2.1.4"
      ],
      "type": "buyer"
     },
@@ -497,23 +694,31 @@
      "k": "Maintenance",
      "v": "Maintenance services for continued safe, reliable and economical operation are part of the project.",
      "src": [
-      "N_DTVP|p. 2"
+      "N_TED|2.1, p. 1"
+     ],
+     "type": "buyer"
+    },
+    {
+     "k": "Execution conditions",
+     "v": "Labour, social and environmental law, collective and statutory minimum wages, health and safety, climate protection, waste disposal and GDPR; the contractor ensures subcontractors comply. Electronic invoicing required.",
+     "src": [
+      "N_TED|5.1.12 p. 4"
+     ],
+     "type": "buyer"
+    },
+    {
+     "k": "Duration",
+     "v": "Unknown; maximum renewals 0; no framework agreement.",
+     "src": [
+      "N_TED|5.1.3, 5.1.4, 5.1.15"
      ],
      "type": "buyer"
     },
     {
      "k": "Payment, guarantees, damages, liability, warranty",
-     "v": "Not stated. These come with the stage 2 documents.",
+     "v": "Not stated; financial arrangement 'according to the contract documents' (stage 2).",
      "src": [
-      "N_REP|§7"
-     ],
-     "type": "gap"
-    },
-    {
-     "k": "Commissioning date",
-     "v": "Not stated.",
-     "src": [
-      "SCAN|§4.1"
+      "N_TED|5.1.12"
      ],
      "type": "gap"
     },
@@ -521,7 +726,15 @@
      "k": "Scope changes",
      "v": "SWN reserves the right to adjust performance and capacity parameters during the project.",
      "src": [
-      "N_DTVP|p. 2"
+      "N_TED|2.1, p. 1"
+     ],
+     "type": "buyer"
+    },
+    {
+     "k": "Review body",
+     "v": "Vergabekammer, Düsternbrooker Weg 92, 24171 Kiel; complaints within the deadlines of § 160 (3) GWB; award possible 10 calendar days after the award decision is sent (§ 134 GWB).",
+     "src": [
+      "N_TED|5.1.16, 8.1"
      ],
      "type": "buyer"
     }
@@ -548,22 +761,32 @@
      "kind": "info"
     },
     {
+     "date": "2026-11-13",
+     "label": "13 Nov 2026",
+     "event": "Notice sent to TED; date of the call for participation that holds the scoring (not in our files)",
+     "src": [
+      "N_TED|notice information, 5.1.9"
+     ],
+     "type": "buyer",
+     "kind": "info"
+    },
+    {
      "date": "2026-11-17",
      "label": "17 Nov 2026",
-     "event": "Publication on Tendigo",
+     "event": "Notice published, OJ S 223/2026 (798721-2026)",
      "src": [
-      "N_REP|§2 (Tendigo)"
+      "N_TED|header"
      ],
-     "type": "third",
+     "type": "buyer",
      "kind": "info"
     },
     {
      "date": "2026-12-03",
      "label": "3 Dec 2026",
-     "event": "DTVP notice saved; SRW platform message to buyer",
+     "event": "DTVP notice saved; SRW platform message to the buyer (15:35)",
      "src": [
       "N_DTVP|header",
-      "N_REP|sources"
+      "N_QA|§1"
      ],
      "type": "buyer",
      "kind": "info"
@@ -571,67 +794,90 @@
     {
      "date": "2026-12-07T10:00:00+01:00",
      "label": "Mon 7 Dec 2026, 10:00",
-     "event": "Question deadline",
+     "event": "Deadline for questions (passed)",
      "src": [
-      "N_MAIL|question deadline"
+      "N_TED|5.1.11"
      ],
      "type": "buyer",
      "kind": "deadline"
+    },
+    {
+     "date": "2026-12-07",
+     "label": "7 Dec 2026",
+     "event": "Buyer's reply: group references, Austrian bidders, TED link",
+     "src": [
+      "N_QA|§5"
+     ],
+     "type": "buyer",
+     "kind": "info"
     },
     {
      "date": "2026-12-14T09:00:00+01:00",
-     "label": "Mon 14 Dec 2026, 09:00 (DTVP) / 10:00 (ELViS)",
-     "event": "Request to participate (stage 1) due",
+     "label": "Mon 14 Dec 2026, 10:00 (TED) · DTVP 09:00",
+     "event": "Application (stage 1) due: submit before 09:00",
      "src": [
-      "N_DTVP|p. 2",
-      "SCAN|§6"
+      "N_TED|5.1.12",
+      "N_DTVP|p. 2"
      ],
      "type": "buyer",
      "kind": "deadline"
     },
     {
+     "date": "2026-12-16",
+     "label": "16 Dec 2026",
+     "event": "Invitations to bid expected to be sent (3 applicants)",
+     "src": [
+      "N_TED|5.1.12, 5.1.9"
+     ],
+     "type": "buyer",
+     "kind": "milestone"
+    },
+    {
      "date": null,
-     "label": "not stated",
-     "event": "Invitation to stage 2, bid deadline, bid validity",
-     "src": [],
-     "type": "gap",
-     "kind": "open"
+     "label": "2028",
+     "event": "Commissioning (COD), binding commitment",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "type": "buyer",
+     "kind": "milestone"
     },
     {
      "date": null,
      "label": "not stated",
-     "event": "Commissioning date",
+     "event": "Stage 2 bid deadline, bid validity, award date",
      "src": [],
      "type": "gap",
      "kind": "open"
     }
    ],
    "partners": {
-    "intro": "SRW would act as EPC lead or consortium partner. No partner is confirmed.",
+    "intro": "Georg decided on 7 Dec: a German EPC partner applies as lead; SRW supplies the battery system and the design, under a contract between SRW and the EPC partner. No partner is agreed yet.",
     "roles": [
      {
-      "role": "Reference holder",
-      "need": "Up to four completed projects, each > 5 MW and ≥ EUR 5 m, 2020–2026, accepted by the buyer for the applicant or bidder group",
+      "role": "EPC lead / applicant (German)",
+      "need": "Documented BESS references > 5 MW and ≥ EUR 5 m (max 4, scored), battery turnover ≥ EUR 5 m 2020–2026, binding COD 2028, ISO 9001, ISO/IEC 27001, turnkey execution incl. foundation slab, noise wall and 20 kV transfer station, German-language application",
       "src": [
-       "N_MAIL|references"
+       "N_TED|5.1.9",
+       "N_TED|2.1"
       ],
       "status": "open"
      },
      {
-      "role": "EPC lead / consortium partner in Germany",
-      "need": "Turnkey execution incl. foundation slab, noise barrier and 20 kV transfer station; German-language application",
-      "src": [
-       "N_DTVP|p. 1–2"
-      ],
-      "status": "open"
-     },
-     {
-      "role": "Battery system and PCS supplier",
-      "need": "16 MW / approx. 45 MWh in 9 containers + 3 grid-forming inverter units; origin of goods matters under § 55 SektVO",
+      "role": "Battery system and design (SRW)",
+      "need": "16 MW / approx. 45 MWh, 9 containers + 3 grid-forming inverter units per plan; outdoor container > 5 MWel; third-country goods share ≤ 50%",
       "src": [
        "N_PLAN|system data",
-       "N_DTVP|p. 2",
-       "N_MAIL|bidder groups"
+       "N_TED|5.1.9 p. 4",
+       "N_QA|§2 'Zu 2'"
+      ],
+      "status": "open"
+     },
+     {
+      "role": "Battery manufacturer",
+      "need": "Catalogue proof, cell type and manufacturer data for the references, delivery time for COD 2028",
+      "src": [
+       "N_TED|5.1.9"
       ],
       "status": "open"
      },
@@ -639,49 +885,65 @@
       "role": "20 kV transfer station and MV works",
       "need": "20 kV transfer station to the grid operator; MV cable route approx. 105 m (civil engineering by SWN)",
       "src": [
-       "N_DTVP|p. 2",
+       "N_TED|2.1",
        "N_PLAN|note 4"
       ],
       "status": "open"
      },
      {
       "role": "Civil works",
-      "need": "Foundation slab, liquid-tight pad with drains, noise wall Rw > 25 dB (other civil engineering by SWN)",
+      "need": "Foundation slab, liquid-tight pad with drains, noise wall Rw > 25 dB",
       "src": [
-       "N_DTVP|p. 1–2",
+       "N_TED|2.1",
        "N_PLAN|legend"
       ],
-      "status": "open"
-     },
-     {
-      "role": "Design / grid certification",
-      "need": "Not specified until stage 2",
-      "src": [],
       "status": "open"
      },
      {
       "role": "O&M provider",
       "need": "Maintenance services are part of the scope; terms not stated",
       "src": [
-       "N_DTVP|p. 2"
+       "N_TED|2.1"
       ],
       "status": "open"
      }
     ],
     "options": [
      {
-      "name": "Replus Engitech (India)",
-      "role": "Battery system supplier, possibly consortium member",
-      "note": "Fits technically (5.015 MWh 20 ft container class per Replus corporate profile). Exposed to § 55 SektVO as an Indian manufacturer; buyer says its references cannot be borrowed. Not asked yet whether it would join a consortium.",
+      "name": "German EPC partner (lead)",
+      "role": "Applicant, reference holder, EPC",
+      "note": "Georg's decision of 7 Dec. Must bring documented BESS references > 5 MW / ≥ EUR 5 m with the German grid-code items (EZA-Regler per VDE-AR-N 4110/4120). Contract between SRW and the EPC. Not identified or agreed yet.",
       "src": [
-       "N_REP|§1, §3, §5"
+       "SRW_DEC",
+       "N_TED|5.1.9"
       ],
       "internal": true
      },
      {
-      "name": "German EPC partner",
-      "role": "Reference holder and EPC lead",
-      "note": "SRW has German contacts; none approached or agreed for this tender yet.",
+      "name": "Replus Engitech (India)",
+      "role": "Battery system manufacturer (supplying through SRW)",
+      "note": "The notice sets no geographic limit on references, so Replus references are not excluded by location. They count only if Replus is a group member and the third-country goods share stays at 50% or less; as a supplier only, its references cannot be relied on (§ 47). They may score lower if they lack the German grid-code items. Contract runs SRW – EPC, not Replus directly.",
+      "src": [
+       "N_TED|5.1.9",
+       "N_QA|§2 'Zu 2', §5",
+       "SRW_DEC"
+      ],
+      "internal": true
+     },
+     {
+      "name": "Other battery manufacturer",
+      "role": "Battery system (alternative to Replus)",
+      "note": "Georg's decision leaves the battery source open (Replus or another). A European or GPA-origin product would keep the goods share below 50%.",
+      "src": [
+       "SRW_DEC",
+       "N_QA|§2 'Zu 2'"
+      ],
+      "internal": true
+     },
+     {
+      "name": "European suppliers (Sungrow Deutschland, ADS-TEC Energy Austria, Hoymiles Europe, Voltofy)",
+      "role": "EEA/GPA-origin content",
+      "note": "Asked for another (10 MWh Austrian) project; might lower third-country goods share; not EPC partners.",
       "src": [
        "N_REP|§6"
       ],
@@ -697,31 +959,47 @@
       "internal": true
      },
      {
-      "name": "European suppliers (Sungrow Deutschland, ADS-TEC Energy Austria, Hoymiles Europe, Voltofy)",
-      "role": "EEA/GPA-origin content",
-      "note": "Asked for another (10 MWh Austrian) project; might lower third-country goods share; not EPC partners.",
-      "src": [
-       "N_REP|§6"
-      ],
-      "internal": true
-     },
-     {
       "name": "Placeholder",
-      "role": "Reference holder",
-      "note": "To be identified",
-      "src": [],
-      "internal": false
-     },
-     {
-      "name": "Placeholder",
-      "role": "Civil works / 20 kV station",
+      "role": "EPC lead / reference holder",
       "note": "To be identified",
       "src": [],
       "internal": false
      }
-    ]
+    ],
+    "intro_src": [
+     "SRW_DEC"
+    ],
+    "lead": "German EPC partner as lead applicant (not yet agreed); SRW supplies battery system and design"
    },
    "risks": [
+    {
+     "t": "The origin rule applies to applications too: the buyer can reject the application itself if more than 50% of the goods value comes from third countries without EEA membership or market-access agreement (stated for supply contracts, while the notice says works; see inconsistencies).",
+     "src": [
+      "N_QA|§2 'Zu 2'"
+     ],
+     "type": "buyer"
+    },
+    {
+     "t": "Only 3 applicants are invited and the references are scored (max 400 points): passing the minimum is not enough, the partner's references must rank in the top 3.",
+     "src": [
+      "N_TED|5.1.9"
+     ],
+     "type": "assess"
+    },
+    {
+     "t": "Supply security needs a binding commitment to COD 2028; the scoring method is not stated.",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "type": "assess"
+    },
+    {
+     "t": "ISO/IEC 27001 (and ISO 9001) certification is requested; not known whether SRW or a partner holds it.",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "type": "assess"
+    },
     {
      "t": "Compact site: approx. 653 m² for 9 containers, 3 inverters, a road and a noise wall. Fire distances and noise may limit product choice.",
      "src": [
@@ -732,27 +1010,28 @@
     {
      "t": "Scope may change: SWN may adjust power and capacity during the project.",
      "src": [
-      "N_DTVP|p. 2"
+      "N_TED|2.1, p. 1"
      ],
      "type": "buyer"
     },
     {
-     "t": "Origin rule and reference exclusion can make the application work void if the buyer applies them.",
+     "t": "Time: six working days from 7 Dec to the application deadline (14 Dec) to find and agree an EPC lead and write the German application.",
      "src": [
-      "N_MAIL|bidder groups",
-      "N_REP|§8"
+      "N_TED|5.1.12",
+      "SRW_DEC"
      ],
      "type": "assess"
     },
     {
-     "t": "Time: six working days from 4 Dec to the stage 1 deadline for a partner search and a German application.",
+     "t": "The scoring details are in a call for participation of 13.11.2026 that we do not have, while the buyer says no other documents exist.",
      "src": [
-      "N_REP|§8"
+      "N_TED|5.1.9",
+      "N_QA|§3"
      ],
      "type": "assess"
     },
     {
-     "t": "SRW is not registered on ELViS, so it receives no notice of changes or cancellation.",
+     "t": "SRW is not registered on subreport ELViS, so it receives no notice of changes or cancellation.",
      "src": [
       "SCAN|§2"
      ],
@@ -761,25 +1040,66 @@
    ],
    "inconsistencies": [
     {
-     "t": "Stage 1 deadline time",
-     "a": "DTVP notice: 14 Dec 2026, 09:00",
-     "b": "ELViS document access 'valid until' 14 Dec 2026, 10:00 (scan 3 Dec)",
+     "t": "Application deadline time",
+     "a": "TED notice: 14 Dec 2026, 10:00 (UTC+01:00)",
+     "b": "DTVP notice: 14 Dec 2026, 09:00",
      "src": [
-      "N_DTVP|p. 2",
-      "SCAN|§6"
+      "N_TED|5.1.12",
+      "N_DTVP|p. 2"
      ],
      "status": "open",
      "note": "Submit before 09:00."
     },
     {
      "t": "Works or supply contract",
-     "a": "Notice: type of service 'construction work'",
-     "b": "Buyer email cites § 55 (1) SektVO, which applies to supply contracts",
+     "a": "TED: type of contract 'Bauleistungen' (works)",
+     "b": "Buyer's answer cites § 55 (1) SektVO for supply contracts ('bei Lieferaufträgen')",
      "src": [
-      "N_DTVP|p. 1",
-      "N_MAIL|bidder groups"
+      "N_TED|2.1.1, 5.1.1",
+      "N_QA|§2 'Zu 2'"
      ],
      "status": "open",
+     "note": ""
+    },
+    {
+     "t": "Scoring document",
+     "a": "TED: specific criteria and scoring per the call for participation dated 13.11.2026",
+     "b": "Buyer: no documents other than the notice are available for the application stage",
+     "src": [
+      "N_TED|5.1.9 p. 4",
+      "N_QA|§3"
+     ],
+     "status": "open",
+     "note": ""
+    },
+    {
+     "t": "Permits",
+     "a": "Building permit already granted",
+     "b": "Award subject to approvals still outstanding (§ 57 SektVO)",
+     "src": [
+      "N_TED|2.1, 2.1.4"
+     ],
+     "status": "minor",
+     "note": ""
+    },
+    {
+     "t": "Certificate heading",
+     "a": "Criterion heading: certificates on environmental management systems",
+     "b": "Requirement text: ISO 9001 (quality management)",
+     "src": [
+      "N_TED|5.1.9 p. 4"
+     ],
+     "status": "minor",
+     "note": ""
+    },
+    {
+     "t": "Financial security field",
+     "a": "Field 'description of the financial security'",
+     "b": "Contains only 'Etc/GMT+12', no description",
+     "src": [
+      "N_TED|5.1.12 p. 4"
+     ],
+     "status": "minor",
      "note": ""
     },
     {
@@ -787,7 +1107,7 @@
      "a": "Contractor scope includes foundation slab and noise barrier",
      "b": "SWN provides 'the civil engineering work'; the MV trench (approx. 105 m) owner is not stated",
      "src": [
-      "N_DTVP|p. 1–2",
+      "N_TED|2.1",
       "N_PLAN|note 4"
      ],
      "status": "open",
@@ -796,54 +1116,44 @@
     {
      "t": "Lots",
      "a": "DTVP notice: no lot information",
-     "b": "Tendigo: one lot (LOT-0001)",
+     "b": "TED: one lot, LOT-0001",
      "src": [
       "N_DTVP",
-      "N_REP|§2",
-      "N_OV|§2"
+      "N_TED|5.1"
      ],
-     "status": "minor",
-     "note": ""
+     "status": "resolved",
+     "note": "One lot."
     }
    ],
    "questions": [
     {
-     "q": "Where can the full notice text (sections 5.1.9 to 5.1.12: suitability evidence, selection, award criteria) be obtained?",
+     "q": "Is a declaration on the origin of the goods (third-country goods share) required in the application, or is this checked only in stage 2?",
      "src": [
-      "N_REP|§9",
-      "N_OV|§5"
+      "N_QA|§4 Q3, reading notes"
      ]
     },
     {
-     "q": "Do references of a member of a bidder group count as references of the group, including a member from a third country?",
+     "q": "Must suppliers (e.g. the battery manufacturer) already be named in the application?",
      "src": [
-      "N_REP|§4, §9"
+      "N_QA|§4 Q2, reading notes"
      ]
     },
     {
-     "q": "Is an Austrian bidder or bidder group treated like a German one?",
+     "q": "How is the third-country goods share calculated?",
      "src": [
-      "N_REP|§9",
-      "N_OV|§5"
+      "N_QA|reading notes"
      ]
     },
     {
-     "q": "How will the origin and the goods share be determined for a system assembled in the EU? Does India count as a market-access country?",
+     "q": "Is it enough if one member of the bidder group provides the references?",
      "src": [
-      "N_REP|§4",
-      "N_OV|§5"
+      "N_QA|§4 Q1"
      ]
     },
     {
-     "q": "Is the contract a works contract or a supply contract?",
+     "q": "Can we receive the call for participation dated 13.11.2026 with the specific scoring?",
      "src": [
-      "N_OV|§5"
-     ]
-    },
-    {
-     "q": "How many candidates will be invited to stage 2, and by which method?",
-     "src": [
-      "N_OV|§5"
+      "N_TED|5.1.9 p. 4"
      ]
     },
     {
@@ -864,96 +1174,275 @@
      },
      {
       "k": "References",
-      "v": "Gap: SRW has none of this size; Replus references excluded by the buyer's statement.",
+      "v": "Gap: SRW has none of this size; the German EPC lead must bring them, and they are scored against at most 2 other invited places.",
       "src": [
-       "N_OV|§4"
+       "N_TED|5.1.9",
+       "SRW_DEC"
+      ]
+     },
+     {
+      "k": "Supply security",
+      "v": "Open: COD 2028 commitment depends on the battery delivery time and the EPC lead.",
+      "src": [
+       "N_TED|5.1.9"
       ]
      },
      {
       "k": "Origin of goods",
-      "v": "Gap: an offer built on Replus goods is exposed to rejection; a European integrator or mixed sourcing would reduce the third-country share.",
+      "v": "Gap: an offer built mostly on Indian goods is exposed to rejection at the application stage; a European or GPA-origin product, or mixed sourcing, keeps the share at 50% or less.",
       "src": [
-       "N_OV|§4",
+       "N_QA|§2 'Zu 2'",
        "N_REP|§4"
       ]
      },
      {
       "k": "SRW role",
-      "v": "Turnkey scope with maintenance and grid connection: a German or EU EPC partner is needed.",
+      "v": "Battery system and design supplier under a contract with the EPC lead (Georg, 7 Dec).",
       "src": [
-       "N_OV|§4"
-      ]
-     },
-     {
-      "k": "Competition",
-      "v": "Unknown (Tendigo estimate only).",
-      "src": [
-       "N_OV|§4"
+       "SRW_DEC"
       ]
      }
     ],
     "options": [
      {
-      "k": "A. SRW lead, Replus supplier",
-      "v": "Not viable as it stands: no qualifying references; Replus references cannot be borrowed; origin rule applies."
+      "k": "Chosen 7 Dec: German EPC lead + SRW battery system and design",
+      "v": "EPC applies as lead; SRW supplies the battery system (Replus or another) and the design; contract SRW – EPC, not Replus directly. No partner agreed yet."
      },
      {
-      "k": "B. Consortium SRW + Replus",
-      "v": "Uses Replus experience, but the buyer may not count a third-country member's references; goods mostly Indian."
+      "k": "Variant: SRW and Replus as group members",
+      "v": "Replus references would count as a member only if the third-country goods share stays at 50% or less; they may score lower without German grid-code items."
      },
      {
-      "k": "C. Consortium SRW + German/EU EPC partner",
-      "v": "Best chance to pass stage 1; smaller SRW share; no partner agreed yet."
-     },
-     {
-      "k": "D. Replus supplies a German EPC bidder",
-      "v": "Minimal effort; origin rule still applies; small SRW role."
-     },
-     {
-      "k": "E. Do not apply",
-      "v": "Saves effort for Ludwigsburg Lot 2 and Soltau 2.5 MW."
+      "k": "Do not apply",
+      "v": "If no EPC lead with qualifying references is agreed before 14 Dec."
      }
     ],
     "options_src": [
-     "N_REP|§5"
+     "SRW_DEC",
+     "N_TED|5.1.9",
+     "N_QA|§5"
     ],
     "next": [
      {
-      "when": "Fri 4 Dec",
-      "what": "Questions to Mr Rieper (email and ELViS); ask Replus about consortium, EU entity, origin, references",
-      "who": "Mufaddal"
-     },
-     {
-      "when": "By Mon 7 Dec",
-      "what": "Approach German contacts about a consortium; go/no-go with Georg",
+      "when": "Mon 7 Dec",
+      "what": "Go decision: German EPC lead, SRW battery system and design (Georg)",
       "who": "Georg"
      },
      {
-      "when": "Mon 7 Dec, 10:00",
-      "what": "Question deadline",
-      "who": "Mufaddal"
+      "when": "7–10 Dec",
+      "what": "Find and agree a German EPC lead with documented BESS references > 5 MW / ≥ EUR 5 m and COD 2028 capability; agree SRW–EPC supply contract terms",
+      "who": "Georg / Mufaddal"
      },
      {
-      "when": "If go",
-      "what": "Agree roles, draft German application letter, collect evidence; register on ELViS",
-      "who": "Team"
+      "when": "By 11 Dec",
+      "what": "Collect 5.1.9 evidence (register, tax clearance, turnover 2023–2025, ISO 9001 / 27001, catalogue proof, reference sheets with photos and two contacts); battery delivery time and goods-origin breakdown",
+      "who": "Team + partner"
+     },
+     {
+      "when": "Before 14 Dec",
+      "what": "Register on subreport ELViS; draft the German application letter",
+      "who": "Mufaddal"
      },
      {
       "when": "Mon 14 Dec, before 09:00",
-      "what": "Submit request to participate",
-      "who": "Mufaddal"
+      "what": "Submit the application at https://www.subreport.de/E74335345",
+      "who": "EPC lead / Mufaddal"
      }
     ],
     "next_src": [
-     "N_REP|§9"
+     "SRW_DEC",
+     "N_TED|5.1.9, 5.1.12"
     ]
    },
    "unverified": [
-    "Buyer email answers of 4 Dec (references, § 55, language, question deadline 7 Dec 10:00, submission): the email is not in the folder; taken from the SRW report.",
-    "ELViS deadline time 10:00 (from the 3 Dec scan; DTVP shows 09:00).",
-    "Tendigo items: publication 17 Nov 2026, one lot, 'lowest price 100%'.",
-    "Legal reading of § 55 SektVO and India's GPA status (SRW report research, not legal advice)."
-   ]
+    "Georg's decision of 7 Dec 2026 (German EPC lead, SRW supplies battery system and design, contract SRW – EPC): from Mufaddal's update brief; no written record in the folder.",
+    "Dates of the buyer's first two replies are not recorded in the correspondence file; whether SRW's drafted questions of 7 Dec were sent is not recorded.",
+    "The call for participation of 13.11.2026 with the specific scoring is named in the TED notice but is not in our files.",
+    "Legal reading of § 55 SektVO and India's GPA status (SRW report research, not legal advice).",
+    "SRW's own battery turnover, ISO 9001 and ISO/IEC 27001 status: not checked against documents."
+   ],
+   "stages": {
+    "title": "Two-stage procedure and where the origin rule applies",
+    "stages": [
+     {
+      "name": "Stage 1: application (Teilnahmewettbewerb)",
+      "steps": [
+       {
+        "label": "Questions to the buyer",
+        "date": "until 7 Dec 2026, 10:00 (passed)",
+        "src": [
+         "N_TED|5.1.11"
+        ]
+       },
+       {
+        "label": "Application with 5.1.9 evidence",
+        "date": "14 Dec 2026, 10:00 (TED); DTVP 09:00",
+        "src": [
+         "N_TED|5.1.12",
+         "N_DTVP|p. 2"
+        ]
+       },
+       {
+        "label": "Scoring: references 50% (max 400 points), supply security 50%",
+        "date": "scoring details in a call for participation of 13.11.2026 we do not have",
+        "src": [
+         "N_TED|5.1.9"
+        ]
+       },
+       {
+        "label": "3 applicants invited to bid",
+        "date": "invitations expected 16 Dec 2026",
+        "src": [
+         "N_TED|5.1.9, 5.1.12"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "Stage 2: offers (Verhandlungsverfahren)",
+      "steps": [
+       {
+        "label": "Offer per the specification",
+        "date": "date not stated",
+        "src": [
+         "N_TED|5.1.9 p. 3–4"
+        ]
+       },
+       {
+        "label": "Negotiation in successive phases; some participants may be excluded",
+        "date": "date not stated",
+        "src": [
+         "N_TED|5.1.9 p. 4"
+        ]
+       },
+       {
+        "label": "Award to the most economical offer",
+        "date": "subject to outstanding approvals (§ 57 SektVO); date not stated",
+        "src": [
+         "N_TED|5.1.10, 2.1.4"
+        ]
+       }
+      ]
+     }
+    ],
+    "origin": {
+     "title": "§ 55 (1) SektVO origin rule, both stages:",
+     "t": "for supply contracts the buyer reserves the right to reject applications and offers ('Angebote/Teilnahmeanträge') where more than 50% of the goods value comes from third countries without EEA membership or a market-access agreement (such as the GPA). So it can already stop the application in stage 1.",
+     "src": [
+      "N_QA|§2 'Zu 2', §5"
+     ]
+    },
+    "note": "Drawn by SRW from the TED notice and the Rieper correspondence."
+   },
+   "qa": {
+    "intro": "Buyer's written answers (Michael Rieper, SWN), recorded 7 Dec 2026. Reply dates are shown only where the messages gave them. The question deadline (7 Dec 2026, 10:00) has passed.",
+    "intro_src": [
+     "N_QA|header",
+     "N_TED|5.1.11"
+    ],
+    "items": [
+     {
+      "q": "Which suitability evidence, references and forms are to be submitted? (SRW, 3 Dec 2026, 15:35)",
+      "a": "References per notice 5.1.9: battery storage > 5 MW of ≥ EUR 5 million in 2020 to 2026; completion not before 1 Jan 2020; maximum four.",
+      "src": [
+       "N_QA|§1, §2 'Zu 1'"
+      ],
+      "when": "Reply date not recorded"
+     },
+     {
+      "q": "Question 2: bidder groups (our wording not recorded)",
+      "a": "Possible in principle; from abroad with a restriction: under § 55 (1) SektVO the buyer may reject offers/applications ('Angebote/Teilnahmeanträge') for supply contracts where more than 50% of the goods value comes from third countries that are neither EEA parties nor have other market-access agreements (such as the WTO GPA). Reliance on references of such a manufacturer (§ 47 SektVO) is therefore excluded.",
+      "src": [
+       "N_QA|§2 'Zu 2'"
+      ],
+      "when": "Reply date not recorded"
+     },
+     {
+      "q": "Question 3: language (our wording not recorded)",
+      "a": "German only (notice 5.1.12).",
+      "src": [
+       "N_QA|§2 'Zu 3'"
+      ],
+      "when": "Reply date not recorded"
+     },
+     {
+      "q": "Documents for stage 1 (our wording not recorded)",
+      "a": "No documents other than the notice. Submit the 5.1.9 information, evidence and declarations with a self-written application (standard letter, no form) via the electronic address named in the notice (https://www.subreport.de/E74335345).",
+      "src": [
+       "N_QA|§3",
+       "N_TED|5.1.12"
+      ],
+      "when": "Reply date not recorded"
+     },
+     {
+      "q": "Are references of a group member recognised as the group's, even if it is based outside the EEA?",
+      "a": "Yes, recognised, but not if more than 50% of the goods value comes from third countries (restriction of answer 2).",
+      "src": [
+       "N_QA|§5"
+      ],
+      "when": "7 Dec 2026"
+     },
+     {
+      "q": "Is an Austrian bidder or a group with Austrian participation treated like a German bidder?",
+      "a": "Of course ('Selbstverständlich').",
+      "src": [
+       "N_QA|§5"
+      ],
+      "when": "7 Dec 2026"
+     },
+     {
+      "q": "Where is the full notice text (sections 5.1.9 to 5.1.12)?",
+      "a": "On TED: https://ted.europa.eu/de/notice/-/detail/798721-2026",
+      "src": [
+       "N_QA|§5"
+      ],
+      "when": "7 Dec 2026"
+     }
+    ],
+    "open": [
+     {
+      "q": "Is an origin declaration (third-country goods share) needed in the application, or is it checked only in stage 2?",
+      "status": "Not answered. SRW drafted this on 7 Dec; send status not recorded.",
+      "src": [
+       "N_QA|§4 Q3, reading notes"
+      ]
+     },
+     {
+      "q": "Must suppliers be named in the application?",
+      "status": "Not answered. Drafted 7 Dec; send status not recorded.",
+      "src": [
+       "N_QA|§4 Q2, reading notes"
+      ]
+     },
+     {
+      "q": "How is the goods share calculated?",
+      "status": "Not answered.",
+      "src": [
+       "N_QA|reading notes"
+      ]
+     },
+     {
+      "q": "Is it enough if one member's references are used?",
+      "status": "Not answered. Drafted 7 Dec; send status not recorded.",
+      "src": [
+       "N_QA|§4 Q1"
+      ]
+     },
+     {
+      "q": "Exact application deadline on 14 Dec (09:00 or 10:00)?",
+      "status": "Not answered by the buyer; TED says 10:00, DTVP 09:00. Plan to submit before 09:00.",
+      "src": [
+       "N_QA|§4 Q4",
+       "N_TED|5.1.12",
+       "N_DTVP|p. 2"
+      ]
+     }
+    ],
+    "deadline_note": "The question deadline was 7 Dec 2026, 10:00 and has passed.",
+    "deadline_src": [
+     "N_TED|5.1.11"
+    ]
+   }
   },
   {
    "id": "sol012",
