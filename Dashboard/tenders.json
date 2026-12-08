@@ -39,15 +39,16 @@
    "procedure": "SektVO negotiated procedure with prior call for competition (two stages); type: works (Bauleistungen); 3 applicants invited to stage 2",
    "ids": "TED 798721-2026 (OJ S 223/2026) · DTVP pid 2652691 · notice ID CXCP5YDYYW88V · subreport ELViS E74335345",
    "deadline": "2026-12-14T09:00:00+01:00",
-   "deadline_label": "Stage 1 application: 14 Dec 2026, 10:00 (TED notice) · DTVP shows 09:00: submit before 09:00",
+   "deadline_label": "Stage 1 application: 14 Dec 2026, 10:00 (TED; confirmed by the buyer on 8 Dec) · DTVP shows 09:00: submit before 09:00",
    "deadline_src": [
     "N_TED|5.1.12, p. 4",
+    "N_QA|§4 zu 4",
     "N_DTVP|p. 2 'Deadlines'"
    ],
    "status": "Stage 1 open · 7 Dec: Georg decided a German EPC partner applies as lead, SRW supplies battery system and design · no partner agreed yet",
    "blocker": "Only 3 applicants invited, ranked on references (50%: >5 MW, ≥ EUR 5 m, max 4) and supply security (50%: binding COD 2028); § 55 SektVO origin-of-goods rule",
-   "last_checked": "2026-12-07",
-   "checked_note": "TED notice 798721-2026, the three ELViS messages and the Rieper transcript read in full on 7 Dec 2026; all other files in the folder were read on 6 Dec. The question deadline (7 Dec 2026, 10:00) has passed. DTVP and subreport ELViS were not re-checked after the buyer's reply of 7 Dec, 10:38.",
+   "last_checked": "2026-12-08",
+   "checked_note": "Buyer's answers of 8 Dec 2026 (to SRW's four questions of 7 Dec, 09:47) added from the reply received today and section 4 of the correspondence file. TED notice and the three earlier ELViS messages read on 7 Dec; all other files on 6 Dec. DTVP and subreport ELViS were not re-checked.",
    "docs": {
     "N_TED": {
      "name": "2026-OJS223-00798721-de-ts.pdf",
@@ -59,7 +60,7 @@
     "N_QA": {
      "name": "Neumuenster_Rieper_Correspondence_Dec2026.md",
      "path": "../Neumuenster_SWN_16MW/Neumuenster_Rieper_Correspondence_Dec2026.md",
-     "contains": "SRW transcript of the buyer's answers (Michael Rieper), recorded 7 Dec 2026, and SRW's drafted follow-up questions of 7 Dec. The ELViS message PDFs are the originals and give the dates.",
+     "contains": "SRW transcript of the ELViS exchange with the buyer (Michael Rieper), German originals quoted, incl. section 4: SRW's four questions of 7 Dec 2026, 09:47 and the buyer's answers received 8 Dec 2026 (time not shown). Updated 8 Dec 2026.",
      "status": "current",
      "label": "Rieper Q&A"
     },
@@ -161,11 +162,12 @@
       "type": "buyer"
      },
      {
-      "t": "References: battery storage projects > 5 MW and ≥ EUR 5 million, 2020 to 2026, completion not before 1 Jan 2020; projects in progress count if battery containers and/or skids are already installed on site; maximum 4; each scored up to 100 points (max 400).",
+      "t": "References: battery storage projects > 5 MW and ≥ EUR 5 million, 2020 to 2026, completion not before 1 Jan 2020; projects in progress count if battery containers and/or skids are already installed on site; maximum 4; each scored up to 100 points (max 400). References from one member of a bidder group are enough; a company lending its references must be named in the application and must itself perform that part of the work (buyer, 8 Dec).",
       "src": [
        "N_TED|5.1.9 p. 3",
        "N_EL2|Zu 1",
-       "N_QA|§2 'Zu 1'"
+       "N_QA|§2 'Zu 1'",
+       "N_QA|§4 zu 1, zu 2"
       ],
       "type": "buyer"
      },
@@ -177,10 +179,11 @@
       "type": "buyer"
      },
      {
-      "t": "Origin of goods (§ 55 (1) SektVO): for supply contracts the buyer may reject offers and applications where more than 50% of the goods value comes from third countries without EEA membership or a market-access agreement (such as the GPA); relying on references of such a manufacturer (§ 47 SektVO) is excluded.",
+      "t": "Origin of goods (§ 55 (1) SektVO): for supply contracts the buyer may reject offers and applications where more than 50% of the goods value comes from third countries without EEA membership or a market-access agreement (such as the GPA); relying on references of such a manufacturer (§ 47 SektVO) is excluded. The share must be stated with the application and is checked by the contracting authority (buyer, 8 Dec).",
       "src": [
        "N_EL2|Zu 2",
-       "N_QA|§2 'Zu 2'"
+       "N_QA|§2 'Zu 2'",
+       "N_QA|§4 zu 3"
       ],
       "type": "buyer"
      },
@@ -234,9 +237,10 @@
       "type": "buyer"
      },
      {
-      "t": "Application deadline 14 Dec 2026, 10:00 (UTC+01:00) per TED; DTVP shows 09:00. Electronic submission in German to https://www.subreport.de/E74335345.",
+      "t": "Application deadline 14 Dec 2026, 10:00 (UTC+01:00) per TED, confirmed by the buyer on 8 Dec; DTVP shows 09:00. Electronic submission in German to https://www.subreport.de/E74335345.",
       "src": [
        "N_TED|5.1.12",
+       "N_QA|§4 zu 4",
        "N_DTVP|p. 2"
       ],
       "type": "buyer"
@@ -592,6 +596,39 @@
      ]
     },
     {
+     "k": "Origin declaration with the application",
+     "req": "State the share of the goods value from third countries that are neither EEA parties nor have a mutual market-access agreement (such as the WTO GPA) with the application; the contracting authority checks it.",
+     "src": [
+      "N_QA|§4 zu 3"
+     ],
+     "type": "buyer",
+     "status": "unknown",
+     "note": "Open: the origin figures are still needed from the battery supplier.",
+     "note_src": []
+    },
+    {
+     "k": "References from one group member",
+     "req": "References from one member of the bidder group are enough.",
+     "src": [
+      "N_QA|§4 zu 1"
+     ],
+     "type": "buyer",
+     "status": "met",
+     "note": "A German EPC lead can carry the references alone.",
+     "note_src": []
+    },
+    {
+     "k": "Lent references (Eignungsleihe)",
+     "req": "Allowed in principle; the company lending its references must be named already in the application and must itself perform the corresponding part of the work.",
+     "src": [
+      "N_QA|§4 zu 2"
+     ],
+     "type": "buyer",
+     "status": "partner",
+     "note": "A supplier lending references must be a named, performing party.",
+     "note_src": []
+    },
+    {
      "k": "Bidder groups",
      "req": "Possible; references of a member are recognised even if it is based outside the EEA, but not if more than 50% of the goods value comes from such third countries. An Austrian bidder or group is treated like a German one.",
      "src": [
@@ -828,10 +865,11 @@
     },
     {
      "date": "2026-12-14T09:00:00+01:00",
-     "label": "Mon 14 Dec 2026, 10:00 (TED) · DTVP 09:00",
+     "label": "Mon 14 Dec 2026, 10:00 (TED, confirmed 8 Dec) · DTVP 09:00",
      "event": "Application (stage 1) due: submit before 09:00",
      "src": [
       "N_TED|5.1.12",
+      "N_QA|§4 zu 4",
       "N_DTVP|p. 2"
      ],
      "type": "buyer",
@@ -904,6 +942,26 @@
      "event": "Buyer's reply to the follow-up questions (after the 10:00 question deadline)",
      "src": [
       "N_EL3"
+     ],
+     "type": "buyer",
+     "kind": "info"
+    },
+    {
+     "date": "2026-12-07T09:47:00+01:00",
+     "label": "7 Dec 2026, 09:47",
+     "event": "SRW's four questions (one member's references, Eignungsleihe, origin declaration, deadline time)",
+     "src": [
+      "N_QA|§4"
+     ],
+     "type": "buyer",
+     "kind": "info"
+    },
+    {
+     "date": "2026-12-08T08:00:00+01:00",
+     "label": "8 Dec 2026",
+     "event": "Buyer's answers: one member's references suffice; Eignungsleihe allowed if named and performing; origin share stated with the application; deadline 10:00",
+     "src": [
+      "N_QA|§4"
      ],
      "type": "buyer",
      "kind": "info"
@@ -1193,27 +1251,22 @@
    ],
    "questions": [
     {
-     "q": "Is a declaration on the origin of the goods (third-country goods share) required in the application, or is this checked only in stage 2?",
+     "q": "How is the third-country goods share calculated (value basis; goods versus works and services)?",
      "src": [
-      "N_QA|§4 Q3, reading notes"
+      "N_QA|§4"
      ]
     },
     {
-     "q": "Must suppliers (e.g. the battery manufacturer) already be named in the application?",
+     "q": "Must suppliers other than a company lending references be named in the application?",
      "src": [
-      "N_QA|§4 Q2, reading notes"
+      "N_QA|§4 zu 2"
      ]
     },
     {
-     "q": "How is the third-country goods share calculated?",
+     "q": "Does § 55 SektVO apply although the contract is classed as works?",
      "src": [
-      "N_QA|reading notes"
-     ]
-    },
-    {
-     "q": "Is it enough if one member of the bidder group provides the references?",
-     "src": [
-      "N_QA|§4 Q1"
+      "N_TED|2.1.1",
+      "N_QA|§4 zu 3"
      ]
     },
     {
@@ -1323,10 +1376,10 @@
    },
    "unverified": [
     "Georg's decision of 7 Dec 2026 (German EPC lead, SRW supplies battery system and design, contract SRW – EPC): from Mufaddal's update brief; no written record in the folder.",
-    "SRW's four follow-up questions drafted on 7 Dec (origin declaration, naming suppliers, one member's references, deadline time) do not appear among the three ELViS messages; no record that they were sent or answered.",
     "The call for participation of 13.11.2026 with the specific scoring is named in the TED notice but is not in our files.",
     "Legal reading of § 55 SektVO and India's GPA status (SRW report research, not legal advice).",
-    "SRW's own battery turnover, ISO 9001 and ISO/IEC 27001 status: not checked against documents."
+    "SRW's own battery turnover, ISO 9001 and ISO/IEC 27001 status: not checked against documents.",
+    "Buyer's answers of 8 Dec 2026: from the reply text received today (time not shown); the ELViS message is not yet saved as a PDF in the 'elvis chat' folder."
    ],
    "stages": {
     "title": "Two-stage procedure and where the origin rule applies",
@@ -1342,10 +1395,11 @@
         ]
        },
        {
-        "label": "Application with 5.1.9 evidence",
-        "date": "14 Dec 2026, 10:00 (TED); DTVP 09:00",
+        "label": "Application with 5.1.9 evidence and the origin-of-goods share",
+        "date": "14 Dec 2026, 10:00 (TED, confirmed 8 Dec); DTVP 09:00",
         "src": [
          "N_TED|5.1.12",
+         "N_QA|§4 zu 3, zu 4",
          "N_DTVP|p. 2"
         ]
        },
@@ -1394,21 +1448,23 @@
     ],
     "origin": {
      "title": "§ 55 (1) SektVO origin rule, both stages:",
-     "t": "for supply contracts the buyer reserves the right to reject applications and offers ('Angebote/Teilnahmeanträge') where more than 50% of the goods value comes from third countries without EEA membership or a market-access agreement (such as the GPA). So it can already stop the application in stage 1.",
+     "t": "for supply contracts the buyer reserves the right to reject applications and offers ('Angebote/Teilnahmeanträge') where more than 50% of the goods value comes from third countries without EEA membership or a market-access agreement (such as the GPA). Confirmed 8 Dec: the share must be stated with the application and is checked by the contracting authority, so it can already stop the application in stage 1.",
      "src": [
       "N_EL2|Zu 2",
       "N_EL3",
-      "N_QA|§2 'Zu 2', §5"
+      "N_QA|§2 'Zu 2', §5",
+      "N_QA|§4 zu 3"
      ]
     },
     "note": "Drawn by SRW from the TED notice and the Rieper correspondence."
    },
    "qa": {
-    "intro": "Messages exchanged on subreport ELViS with the buyer (Michael Rieper, SWN), with the exact send times from the ELViS printouts. The question deadline (7 Dec 2026, 10:00) has passed.",
+    "intro": "Messages exchanged on subreport ELViS with the buyer (Michael Rieper, SWN), with send times from the ELViS messages. The question deadline (7 Dec 2026, 10:00) has passed; SRW's last four questions were sent at 09:47 that day and answered on 8 Dec.",
     "intro_src": [
      "N_EL1",
      "N_EL2",
      "N_EL3",
+     "N_QA|§4",
      "N_TED|5.1.11"
     ],
     "items": [
@@ -1478,57 +1534,65 @@
        "N_EL3"
       ],
       "when": "Answered 7 Dec 2026, 10:38"
+     },
+     {
+      "q": "Is it enough if the required references (> 5 MW, ≥ EUR 5 million) come from one member of the bidder group, or must all members submit references? (SRW, 7 Dec 2026, 09:47)",
+      "a": "One member of the bidder group is enough ('Es reicht von einem Mitglied der Bietergemeinschaft').",
+      "src": [
+       "N_QA|§4 zu 1"
+      ],
+      "when": "Answered 8 Dec 2026"
+     },
+     {
+      "q": "Can we rely on references of a subcontractor or supplier from the EEA/GPA area (Eignungsleihe, § 47 SektVO), and must suppliers already be named in the application? (7 Dec, 09:47)",
+      "a": "Reliance on another company's references (Eignungsleihe) is allowed in principle. The lending company must be named already in the application (Teilnahmeantrag) and must itself actually perform the corresponding part of the work.",
+      "src": [
+       "N_QA|§4 zu 2"
+      ],
+      "when": "Answered 8 Dec 2026"
+     },
+     {
+      "q": "Must a declaration on the origin of the goods (share from third countries) be given in the application, or is this checked only in stage 2? (7 Dec, 09:47)",
+      "a": "Because under § 55 (1) SektVO the buyer reserves the right to reject offers/applications for supply contracts where more than 50% of the goods value comes from third countries that are neither EEA parties nor have a mutual market-access agreement (such as the WTO GPA), this share must be stated with the application and is checked by the contracting authority.",
+      "src": [
+       "N_QA|§4 zu 3"
+      ],
+      "when": "Answered 8 Dec 2026"
+     },
+     {
+      "q": "Please confirm the exact deadline for the application on 14 Dec 2026 (09:00 or 10:00). (7 Dec, 09:47)",
+      "a": "The deadline for receipt of applications is 14 Dec 2026, 10:00.",
+      "src": [
+       "N_QA|§4 zu 4"
+      ],
+      "when": "Answered 8 Dec 2026"
      }
     ],
     "open": [
      {
-      "q": "Is an origin declaration (third-country goods share) needed in the application, or is it checked only in stage 2?",
-      "status": "Drafted by SRW on 7 Dec; not among the ELViS messages (SRW sent 3 Dec 15:35, 3 Dec 15:38, 4 Dec 11:47). Not answered.",
+      "q": "How is the third-country goods share calculated (value basis; what counts as goods versus works and services)?",
+      "status": "Not answered; not addressed in the buyer's answers.",
       "src": [
-       "N_QA|§4 Q3",
-       "N_EL1",
-       "N_EL2",
-       "N_EL3"
+       "N_QA|§4"
       ]
      },
      {
-      "q": "Must suppliers be named in the application?",
-      "status": "Drafted by SRW on 7 Dec; not among the ELViS messages (SRW sent 3 Dec 15:35, 3 Dec 15:38, 4 Dec 11:47). Not answered.",
+      "q": "Must suppliers other than a company lending references be named in the application?",
+      "status": "Not answered: the answer of 8 Dec covers only the lending company.",
       "src": [
-       "N_QA|§4 Q2",
-       "N_EL1",
-       "N_EL2",
-       "N_EL3"
+       "N_QA|§4 zu 2"
       ]
      },
      {
-      "q": "How is the goods share calculated?",
-      "status": "Not asked in the ELViS messages; not answered.",
+      "q": "Does § 55 SektVO apply to this contract, which the TED notice classes as works (Bauleistungen), while § 55 refers to supply contracts?",
+      "status": "Not addressed by the buyer; the buyer applies the rule regardless.",
       "src": [
-       "N_QA|reading notes"
-      ]
-     },
-     {
-      "q": "Is it enough if one member's references are used?",
-      "status": "Drafted by SRW on 7 Dec; not among the ELViS messages (SRW sent 3 Dec 15:35, 3 Dec 15:38, 4 Dec 11:47). Not answered.",
-      "src": [
-       "N_QA|§4 Q1",
-       "N_EL1",
-       "N_EL2",
-       "N_EL3"
-      ]
-     },
-     {
-      "q": "Exact application deadline on 14 Dec (09:00 or 10:00)?",
-      "status": "Drafted 7 Dec, not among the ELViS messages; TED says 10:00, DTVP 09:00. Plan to submit before 09:00.",
-      "src": [
-       "N_QA|§4 Q4",
-       "N_TED|5.1.12",
-       "N_DTVP|p. 2"
+       "N_TED|2.1.1, 5.1.1",
+       "N_QA|§4 zu 3"
       ]
      }
     ],
-    "deadline_note": "The question deadline was 7 Dec 2026, 10:00 and has passed; the buyer's last reply came at 10:38 that day.",
+    "deadline_note": "The question deadline was 7 Dec 2026, 10:00 and has passed.",
     "deadline_src": [
      "N_TED|5.1.11",
      "N_EL2|Zu 4",
