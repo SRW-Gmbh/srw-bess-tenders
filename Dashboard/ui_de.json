@@ -158,5 +158,15 @@
  "Question": "Frage",
  "Buyer answer": "Antwort des Auftraggebers",
  "Date / status": "Datum / Status",
- "Still open": "Noch offen"
+ "Still open": "Noch offen",
+ "Priority": "Priorität",
+ "1 · High": "1 · Hoch",
+ "2 · Medium": "2 · Mittel",
+ "3 · Low": "3 · Niedrig",
+ "Priority not set": "Priorität nicht festgelegt",
+ "Active": "Aktiv",
+ "On hold": "Zurückgestellt",
+ "Closed / not pursued": "Abgeschlossen / nicht weiterverfolgt",
+ "Not pursued": "Nicht weiterverfolgt",
+ "sorted by status, priority and deadline · click a row to open": "sortiert nach Status, Priorität und Frist · Zeile anklicken zum Öffnen"
 }

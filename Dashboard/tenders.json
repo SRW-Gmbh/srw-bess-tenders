@@ -1598,7 +1598,9 @@
      "N_EL2|Zu 4",
      "N_EL3"
     ]
-   }
+   },
+   "group": "closed",
+   "closed_note": "Not pursued: SRW is not submitting (14 Dec 2026)"
   },
   {
    "id": "sol012",
@@ -3235,7 +3237,10 @@
    "unverified": [
     "Whether further Bieterinformationen were published after 2 Dec 2026 (platform not re-checked).",
     "Replus product data (5.015 MWh container, REPL-261-2h cabinet) comes from Replus material summarised in the SRW report, not from the tender."
-   ]
+   ],
+   "priority": 1,
+   "priority_note": "Set 14 Dec 2026 (Georg's recommendation, passed on by Mufaddal)",
+   "group": "active"
   },
   {
    "id": "sol011",
@@ -4560,7 +4565,9 @@
    "unverified": [
     "Later Bieterinformationen after 28 Nov 2026 (platform not re-checked).",
     "Replus cabinet data, noise and sizing are SRW estimates from Replus material, not tender facts."
-   ]
+   ],
+   "group": "closed",
+   "closed_note": "Not pursued: SRW is not submitting (14 Dec 2026)"
   },
   {
    "id": "lb",
@@ -6006,7 +6013,8 @@
     "Lot 3 end dates (31.07.2027 / 30.06.2027): the notice PDFs are cut off; values from the DTVP scan.",
     "Contact Sebastian Hess (sebastian.hess@swlb.de) appears in the LVZ invoice clause and the DTVP scan; the notice line naming him is cut off.",
     "Replus cabinet sizing is an SRW estimate."
-   ]
+   ],
+   "group": "active"
   },
   {
    "id": "thuega",
@@ -7053,7 +7061,37 @@
     "Content of the unread DTVP message (3 Dec 2026).",
     "Whether 31 Mar 2027 is a new admission round (Verfahrensbrief names only the first round).",
     "The IS policy is a scan; its contents come from OCR in the SRW report."
-   ]
+   ],
+   "group": "active"
+  }
+ ],
+ "projects": [
+  {
+   "id": "stvalentin",
+   "short": "St. Valentin project",
+   "priority": 1,
+   "priority_note": "Set 14 Dec 2026 (Georg's recommendation, passed on by Mufaddal)",
+   "group": "hold",
+   "status": "On hold · no documents yet",
+   "note": "Added 14 Dec 2026 on Georg's recommendation; details to follow."
+  },
+  {
+   "id": "salzburg",
+   "short": "Salzburg project",
+   "priority": 2,
+   "priority_note": "Set 14 Dec 2026 (Georg's recommendation, passed on by Mufaddal)",
+   "group": "hold",
+   "status": "On hold · no documents yet",
+   "note": "Added 14 Dec 2026 on Georg's recommendation; details to follow."
+  },
+  {
+   "id": "badbluma",
+   "short": "Bad Bluma project",
+   "priority": 2,
+   "priority_note": "Set 14 Dec 2026 (Georg's recommendation, passed on by Mufaddal)",
+   "group": "hold",
+   "status": "On hold · no documents yet",
+   "note": "Added 14 Dec 2026 on Georg's recommendation; details to follow."
   }
  ]
 }

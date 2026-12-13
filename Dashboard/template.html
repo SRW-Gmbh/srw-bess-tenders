@@ -200,6 +200,18 @@ body.partner .internal{display:none!important}
 .dot{width:16px;height:16px;border-radius:50%;background:#d5dbe5;display:inline-block}.dot.in{background:#1e9a56}
 .dots .hint{margin-left:8px}
 @media (max-width:800px){.stgwrap{flex-direction:column}.stgarr{transform:rotate(90deg)}}
+
+.prio{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.prio.p1{background:#fde2e1;color:#b42318;border:1px solid #f5b5b1}
+.prio.p2{background:#fff1d6;color:#9a5b00;border:1px solid #f0c36d}
+.prio.p3{background:#eef0f4;color:#5d6678;border:1px solid #d5dbe5}
+.prio.p0{color:#9aa3b2}
+h2 .prio{font-size:12px;vertical-align:middle}
+tr.grprow td{background:#f3f5f9;font-weight:700;color:#0d3b6e;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:6px 10px}
+tr.closedrow td{opacity:.55}
+tr.projrow td{color:#5d6678}
+
+button.tclosed{opacity:.55}
 </style>
 </head>
 <body>
@@ -269,6 +281,9 @@ function srcChips(t,arr){
 }
 function tb(type){ return type?`<span class="b t-${type}">${TYPE_LAB[type]?L(TYPE_LAB[type]):type}</span>`:''; }
 function light(s){ return `<span class="light l-${s}"><i></i>${LIGHT_LAB[s]?L(LIGHT_LAB[s]):s}</span>`; }
+const GROUP_LAB={active:'Active',hold:'On hold',closed:'Closed / not pursued'};
+const PRIO_LAB={1:'1 · High',2:'2 · Medium',3:'3 · Low'};
+function prio(t){ return t.priority?`<span class="prio p${t.priority}" title="${esc(t.priority_note||'')}">${L(PRIO_LAB[t.priority])}</span>`:`<span class="prio p0" title="${L('Priority not set')}">–</span>`; }
 function hide(item){ // partner filter
   if(isInt()) return false;
   if(item && item.internal) return true;
@@ -314,8 +329,9 @@ function renderChrome(){
   $('#modesw').style.display = BUILD_MODE==='partner'?'none':'';
   $('#loadbtn').style.display = BUILD_MODE==='partner'?'none':'';
   let h = `<button data-t="overview" class="${STATE.tab==='overview'?'on':''}">${L('Overview')}</button>`;
-  DATA.tenders.slice().sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).forEach(t=>{
-    h+=`<button data-t="${t.id}" class="${STATE.tab===t.id?'on':''}">${esc(t.short)} ${cdSpan(t.deadline).replace('cd-live','cd cd-live')}</button>`;
+  const gr={active:0,hold:1,closed:2};
+  DATA.tenders.slice().sort((a,b)=>(gr[a.group||'active']-gr[b.group||'active'])||((a.priority||9)-(b.priority||9))||(new Date(a.deadline)-new Date(b.deadline))).forEach(t=>{
+    h+=`<button data-t="${t.id}" class="${STATE.tab===t.id?'on':''}${t.group==='closed'?' tclosed':''}">${esc(t.short)} ${t.group==='closed'?'':cdSpan(t.deadline).replace('cd-live','cd cd-live')}</button>`;
   });
   DATA.pending.forEach(p=>{ h+=`<button class="pend" data-t="pending:${p.id}" title="${L('Planned for build step')} ${p.step}">${esc(p.short)} · ${L('step')} ${p.step}</button>`; });
   $('#tabs').innerHTML=h;
@@ -327,11 +343,14 @@ function renderOverview(){
   const rows = [];
   DATA.tenders.forEach(t=>rows.push({live:true,t}));
   DATA.pending.forEach(p=>rows.push({live:false,t:p}));
-  rows.sort((a,b)=>{ const da=a.t.deadline?new Date(a.t.deadline):Infinity, db=b.t.deadline?new Date(b.t.deadline):Infinity; return da-db; });
-  const next = rows.filter(r=>r.t.deadline && new Date(r.t.deadline)>Date.now())[0];
-  const in14 = rows.filter(r=>r.t.deadline && new Date(r.t.deadline)-Date.now()<14*864e5 && new Date(r.t.deadline)>Date.now()).length;
+  (DATA.projects||[]).forEach(p=>rows.push({live:false,proj:true,t:p}));
+  const GRP={active:0,hold:1,closed:2}, grp=t=>GRP[t.group||'active']??0;
+  rows.sort((a,b)=>{ const g=grp(a.t)-grp(b.t); if(g) return g; const pa=a.t.priority||9, pb=b.t.priority||9; if(pa!==pb) return pa-pb; const da=a.t.deadline?new Date(a.t.deadline):Infinity, db=b.t.deadline?new Date(b.t.deadline):Infinity; return da-db; });
+  const open = rows.filter(r=>(r.t.group||'active')!=='closed');
+  const next = open.filter(r=>r.t.deadline && new Date(r.t.deadline)>Date.now())[0];
+  const in14 = open.filter(r=>r.t.deadline && new Date(r.t.deadline)-Date.now()<14*864e5 && new Date(r.t.deadline)>Date.now()).length;
   const qd = [];
-  DATA.tenders.forEach(t=>t.timeline.forEach(e=>{ if(e.kind==='deadline' && e.date && new Date(e.date)>Date.now()) qd.push({t,e}); }));
+  DATA.tenders.filter(t=>t.group!=='closed').forEach(t=>t.timeline.forEach(e=>{ if(e.kind==='deadline' && e.date && new Date(e.date)>Date.now()) qd.push({t,e}); }));
   qd.sort((a,b)=>new Date(a.e.date)-new Date(b.e.date));
   let h = `<div class="grid g4">
     <div class="card kpi"><div class="lab">${L('Tenders tracked')}</div><div class="val">${rows.length}</div><div class="det">${DATA.tenders.length} ${L('built in full')} · ${DATA.pending.length} ${L('to follow')}</div></div>
@@ -339,13 +358,20 @@ function renderOverview(){
     <div class="card kpi"><div class="lab">${L('Next submission')}</div><div class="val">${next?cdSpan(next.t.deadline):'—'}</div><div class="det">${next?esc(next.t.short):''}</div></div>
     <div class="card kpi"><div class="lab">${L('Submissions within 14 days')}</div><div class="val">${in14}</div><div class="det">${L('as of')} ${new Date().toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'})}</div></div>
   </div>`;
-  h += `<div class="card"><h3>${L('All tenders')} <span class="sub">${L('sorted by submission deadline · click a row to open')}</span></h3><div style="overflow-x:auto"><table class="ov"><thead><tr><th>${L('Tender')}</th><th>${L('Buyer')}</th><th>${L('Size')}</th><th>${L('Procedure')}</th><th>${L('Deadline')}</th><th>${L('Countdown')}</th><th class="internal">${L('Status')}</th><th class="internal">${L('Main blocker')}</th></tr></thead><tbody>`;
+  h += `<div class="card"><h3>${L('All tenders')} <span class="sub">${L('sorted by status, priority and deadline · click a row to open')}</span></h3><div style="overflow-x:auto"><table class="ov"><thead><tr><th class="internal">${L('Priority')}</th><th>${L('Tender')}</th><th>${L('Buyer')}</th><th>${L('Size')}</th><th>${L('Procedure')}</th><th>${L('Deadline')}</th><th>${L('Countdown')}</th><th class="internal">${L('Status')}</th><th class="internal">${L('Main blocker')}</th></tr></thead><tbody>`;
+  let lastG=null;
   rows.forEach(r=>{
-    const t=r.t;
+    const t=r.t, g=t.group||'active';
+    if(g!==lastG){ lastG=g; h+=`<tr class="grprow"><td colspan="9">${L(GROUP_LAB[g])}</td></tr>`; }
+    if(r.proj){
+      h+=`<tr class="projrow internal"><td class="internal">${prio(t)}</td><td><b>${esc(t.short)}</b><div class="hint">${esc(t.note)}</div></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="internal">${esc(t.status)}</td><td class="internal">—</td></tr>`;
+      return;
+    }
     if(r.live){
-      h+=`<tr class="click" data-open="${t.id}"><td><b>${esc(t.short)}</b><div class="hint">${L('checked')} ${esc(t.last_checked)}</div></td><td>${esc(t.buyer)}</td><td>${esc(t.size)}</td><td>${esc(t.procedure)}</td><td>${esc(t.deadline_label)} ${srcChips(t,t.deadline_src)}</td><td>${cdSpan(t.deadline)}</td><td class="internal">${esc(t.status)}</td><td class="internal">${esc(t.blocker)}</td></tr>`;
+      const cl=g==='closed';
+      h+=`<tr class="click ${cl?'closedrow':''}" data-open="${t.id}"><td class="internal">${prio(t)}</td><td><b>${esc(t.short)}</b><div class="hint">${L('checked')} ${esc(t.last_checked)}</div></td><td>${esc(t.buyer)}</td><td>${esc(t.size)}</td><td>${esc(t.procedure)}</td><td>${esc(t.deadline_label)} ${srcChips(t,t.deadline_src)}</td><td>${cl?`<span class="b t-gap">${L('Not pursued')}</span>`:cdSpan(t.deadline)}</td><td class="internal">${cl&&t.closed_note?`<b>${esc(t.closed_note)}</b><br>`:''}${esc(t.status)}</td><td class="internal">${esc(t.blocker)}</td></tr>`;
     } else {
-      h+=`<tr class="pendrow" id="row-${t.id}"><td><b>${esc(t.short)}</b><div class="hint">${L('build step')} ${t.step} · ${L('not yet checked against source documents')}</div></td><td>${esc(t.buyer)}</td><td>${esc(t.size)}</td><td>${esc(t.procedure)}</td><td>${esc(t.deadline_label)} ${srcChips(null,t.src)}</td><td>${t.deadline?cdSpan(t.deadline):'—'}</td><td class="internal"><span class="b t-third">${L('To be built')}</span></td><td class="internal">—</td></tr>`;
+      h+=`<tr class="pendrow" id="row-${t.id}"><td class="internal">${prio(t)}</td><td><b>${esc(t.short)}</b><div class="hint">${L('build step')} ${t.step} · ${L('not yet checked against source documents')}</div></td><td>${esc(t.buyer)}</td><td>${esc(t.size)}</td><td>${esc(t.procedure)}</td><td>${esc(t.deadline_label)} ${srcChips(null,t.src)}</td><td>${t.deadline?cdSpan(t.deadline):'—'}</td><td class="internal"><span class="b t-third">${L('To be built')}</span></td><td class="internal">—</td></tr>`;
     }
   });
   h+=`</tbody></table></div><p class="hint" style="margin:8px 2px 0">${L('Countdowns use the earliest time shown for each deadline (DTVP time where it is earlier). Grey rows come from the DTVP scan of 3 Dec 2026 and are not yet verified.')}</p></div>`;
@@ -386,7 +412,7 @@ function overviewTimeline(){
 /* ---------- tender ---------- */
 function tenderHeader(t){
   return `<div class="card"><div class="thead"><div>
-    <h2>${esc(t.short)}</h2><div class="nm">${esc(t.name)}</div>
+    <h2>${esc(t.short)} <span class="internal">${prio(t)}</span>${t.group==='closed'?` <span class="b t-gap">${L('Not pursued')}</span>`:''}</h2><div class="nm">${esc(t.name)}</div>
     <div class="meta"><span><b>${L('Buyer')}</b> ${esc(t.buyer)}</span><span><b>${L('Size')}</b> ${esc(t.size)}</span><span><b>${L('Procedure')}</b> ${esc(t.procedure)}</span></div>
     <div class="meta"><span>${esc(t.ids)}</span><span>${esc(t.buyer_contact)}</span></div>
     <div class="meta internal"><span><b>${L('Status')}</b> ${esc(t.status)}</span></div>

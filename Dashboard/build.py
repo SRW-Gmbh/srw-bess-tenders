@@ -50,7 +50,7 @@ def strip_internal(data):
 
     d = clean(d)
     for t in d["tenders"]:
-        for k in ("assessment", "questions", "status", "blocker", "unverified"):
+        for k in ("assessment", "questions", "status", "blocker", "unverified", "priority", "priority_note", "group", "closed_note"):
             t.pop(k, None)
         t["summary"].pop("verdict", None)
         t["partners"]["intro"] = "No partner has been confirmed for any role."
@@ -65,6 +65,7 @@ def strip_internal(data):
     for v in d["meta"]["docs"].values():
         v["path"] = None
     d["meta"]["docs"] = {}
+    d.pop("projects", None)
     return d
 
 

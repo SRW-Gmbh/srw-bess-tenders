@@ -11,7 +11,7 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 DE_FILE = os.path.join(HERE, "de.json")
 
-SKIP_KEYS = {"src", "path", "type", "img", "deadline", "last_checked", "id",
+SKIP_KEYS = {"src", "path", "type", "img", "group", "deadline", "last_checked", "id",
              "kind", "data_version", "deadline_src",
              "note_src", "clar_src", "next_src", "options_src"}
 ENUMS = {"current", "internal", "missing", "superseded", "minor", "open",
